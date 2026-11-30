@@ -1,15 +1,15 @@
 {
-  "id": "2026-W47",
-  "date": "2026-11-21",
-  "usdCny": 6.7131,
+  "id": "2026-W49",
+  "date": "2026-11-30",
+  "usdCny": 6.708,
   "channelStatus": {
     "openai": {
       "channelId": "openai",
       "status": "ok",
-      "dataAsOf": "2026-11-21T03:24:19.264Z",
-      "records": 14,
+      "dataAsOf": "2026-11-28T04:20:01.910Z",
+      "records": 22,
       "error": null,
-      "changes": 3
+      "changes": 8
     },
     "anthropic": {
       "channelId": "anthropic",
@@ -78,10 +78,10 @@
     "aliyun-bailian": {
       "channelId": "aliyun-bailian",
       "status": "ok",
-      "dataAsOf": "2026-10-25T23:51:26.171Z",
-      "records": 5,
+      "dataAsOf": "2026-11-30T02:24:44.120Z",
+      "records": 111,
       "error": null,
-      "changes": 7
+      "changes": 2
     },
     "volcengine-ark": {
       "channelId": "volcengine-ark",
@@ -157,11 +157,11 @@
     }
   },
   "counts": {
-    "models": 87,
+    "models": 92,
     "channels": 21,
-    "paygPrices": 280,
+    "paygPrices": 290,
     "packagePrices": 136,
     "scores": 118
   },
-  "builtAt": "2026-11-21T03:24:19.264Z"
+  "builtAt": "2026-11-30T02:24:44.120Z"
 }

@@ -390,5 +390,55 @@
     "measuredAt": "2026-11-18",
     "aaName": "Gemini 4 Neon (xhigh)",
     "note": "AA v5.0.1 综合指数 61（xhigh effort），输出速度 110 tokens/s（Yumiza 逐字转录「Artificial Analysis measures Neon at 110 tokens per second」）。逐字来源：HarperFlow「Gemini 4 Neon scores 61 at xhigh on the Artificial Analysis Intelligence Index as of Nov 18, 2026」「The provider page confirms the 61 score for Neon Xhigh」、百度百科「智能指数61分居全球第三」、环球网「在xhigh最高推理档位下…智能指数榜单位列第三」交叉核对。programming-AA 的「编程 AI 智能体指数 58.6 分 / 第一」是另一套独立指数，不并入本项。costPerTaskUsd 留 null：唯一公开的 $3.74/任务是 high 档（对应 60 分）的成本，与 xhigh 档 61 分不同口径，不混写。rank 留 null：HarperFlow 明确指出 AA provider 页面未直接给出「#3 overall」名次，该说法系 Google 归因，按不推测占位原则留空。"
+  },
+  {
+    "modelId": "gpt-6-2-astra-healthcare",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（未覆盖）",
+    "measuredAt": "2026-11-28",
+    "note": "AA 与 OpenAI 官方均未发布 GPT-6.2 Astra Healthcare 配置的独立评测：Data Studios 逐字「OpenAI has not published a separate model card or benchmark sheet for the healthcare variants」「no benchmark showing how the healthcare configurations differ from the base models」。按不推测占位原则 index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null；**不得沿用基础模型的 AA 指数**（不同配置、不同评测对象）。详情页走「评测机构暂未覆盖」分支，四项基准柱图不渲染。"
+  },
+  {
+    "modelId": "gpt-6-2-sol-healthcare",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（未覆盖）",
+    "measuredAt": "2026-11-28",
+    "note": "AA 与 OpenAI 官方均未发布 GPT-6.2 Sol Healthcare 配置的独立评测：Data Studios 逐字「OpenAI has not published a separate model card or benchmark sheet for the healthcare variants」「no benchmark showing how the healthcare configurations differ from the base models」。按不推测占位原则 index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null；**不得沿用基础模型的 AA 指数**（不同配置、不同评测对象）。详情页走「评测机构暂未覆盖」分支，四项基准柱图不渲染。"
+  },
+  {
+    "modelId": "gpt-6-astra-healthcare",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（未覆盖）",
+    "measuredAt": "2026-11-28",
+    "note": "AA 与 OpenAI 官方均未发布 GPT-6 Astra Healthcare 配置的独立评测：Data Studios 逐字「OpenAI has not published a separate model card or benchmark sheet for the healthcare variants」「no benchmark showing how the healthcare configurations differ from the base models」。按不推测占位原则 index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null；**不得沿用基础模型的 AA 指数**（不同配置、不同评测对象）。详情页走「评测机构暂未覆盖」分支，四项基准柱图不渲染。"
+  },
+  {
+    "modelId": "gpt-6-1-sol-healthcare",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（未覆盖）",
+    "measuredAt": "2026-11-28",
+    "note": "AA 与 OpenAI 官方均未发布 GPT-6.1 Sol Healthcare 配置的独立评测：Data Studios 逐字「OpenAI has not published a separate model card or benchmark sheet for the healthcare variants」「no benchmark showing how the healthcare configurations differ from the base models」。按不推测占位原则 index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null；**不得沿用基础模型的 AA 指数**（不同配置、不同评测对象）。详情页走「评测机构暂未覆盖」分支，四项基准柱图不渲染。"
+  },
+  {
+    "modelId": "qwen4-max",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（v5.0.2 与站内 v5.0.1 口径不同，未并入）",
+    "measuredAt": "2026-11-30",
+    "note": "Artificial Analysis 官方模型页（https://artificialanalysis.ai/models/qwen4-max）逐字给出「Artificial Analysis Intelligence Index v5.0.2」= 43（#51/95），以及 $3.27/task、97 tok/s、首答 69.06s、18.0 min/task。但站内现有榜单为 v5 / v5.0.1 快照（Fable 5.2=65 等），而 v5.0.2 换用了 9 项新评测（含 Terminal-Bench **4.1**、FrontierCode-AA 2.0、AA-Omniscience v1.1 等），题目集与权重均不同，直接并入首页「能力指数最高」横比即混口径。按不混口径、不用推测值占位原则，index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null，详情页走「评测机构暂未覆盖」分支；待站内全量升到 v5.0.2 时统一回填。阿里官方对比图里的 Terminal-Bench 4.0 48.5 / DeepSWE 75.7 / HLE 51.7 等属**厂商自测**且为二手转录，不混入站内 AA 口径基准表，本次不写 benchmarks.json / scores.json，四项基准柱图不渲染（不补造数据）。"
   }
 ]

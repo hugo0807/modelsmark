@@ -278,5 +278,55 @@
     "toCny": 40.28,
     "delta": null,
     "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gpt-6-2-astra-healthcare",
+    "channelId": "openai",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 107.32,
+    "delta": null,
+    "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gpt-6-2-sol-healthcare",
+    "channelId": "openai",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 26.83,
+    "delta": null,
+    "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gpt-6-astra-healthcare",
+    "channelId": "openai",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 134.15,
+    "delta": null,
+    "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gpt-6-1-sol-healthcare",
+    "channelId": "openai",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 26.83,
+    "delta": null,
+    "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "qwen4-max",
+    "channelId": "aliyun-bailian",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 15,
+    "delta": null,
+    "tierLabel": null
   }
 ]
