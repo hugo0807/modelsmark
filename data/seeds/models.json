@@ -1286,5 +1286,33 @@
     "activeParams": null,
     "pricingUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
     "docsUrl": "https://help.aliyun.com/zh/model-studio/qwen4-max-preview"
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "origin": "overseas",
+    "openWeights": false,
+    "contextWindow": 1050000,
+    "maxOutput": 128000,
+    "releasedAt": "2026-12-11",
+    "params": null,
+    "activeParams": null,
+    "pricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "docsUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "id": "minimax-m4",
+    "name": "MiniMax M4",
+    "vendor": "MiniMax",
+    "origin": "domestic",
+    "openWeights": true,
+    "contextWindow": 1000000,
+    "maxOutput": null,
+    "releasedAt": "2026-12-03",
+    "params": "2.74T",
+    "activeParams": "66B",
+    "pricingUrl": "https://platform.minimaxi.com/document/price",
+    "docsUrl": "https://www.minimax.cn/blog/m4"
   }
 ]

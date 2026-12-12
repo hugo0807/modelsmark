@@ -468,3 +468,68 @@ export interface Dataset {
   /** 按模型聚合的结果（模型为主键的落点） */
   aggregates: ModelAggregate[];
 }
+
+// ───────────────────────────────────────────
+// 视频生成模型（独立域，2026-12-12 扩展）
+// ───────────────────────────────────────────
+/*
+ * 视频模型按「每秒生成时长」计费，与 token 定价口径完全不同，
+ * 因此独立于 Model / PriceRecord / Dataset，单独成域、单独展示（/video）。
+ * 目的：不污染首页均价、性价比矩阵与成本计算器的 ¥/M tokens 体系。
+ */
+
+export interface VideoModel {
+  id: string;
+  name: string;
+  vendor: string;
+  origin: Origin;
+  /** 模型类别，固定 video-generation */
+  kind: 'video-generation';
+  releasedAt: string | null;
+  /** 总参数（如 480B），未知为 null */
+  params: string | null;
+  /** 激活参数（如 28B），未知为 null */
+  activeParams: string | null;
+  openWeights: boolean;
+  /** 单次最长生成秒数 */
+  maxDurationSec: number | null;
+  /** 支持的分辨率列表 */
+  resolutions: string[];
+  /** 是否原生生成音频 */
+  nativeAudio: boolean;
+  /** 一句话卖点 */
+  superior: string;
+  docsUrl: string | null;
+  note: string;
+}
+
+export interface VideoPrice {
+  modelId: string;
+  channelId: string;
+  channelName: string;
+  currency: Currency;
+  resolution: string;
+  /** 每秒生成价格（原始币种） */
+  pricePerSecond: number;
+  tierLabel: string | null;
+  note: string;
+  evidence: Evidence;
+}
+
+export interface VideoScore {
+  modelId: string;
+  benchmarkId: string;
+  /** 榜单名次（视频竞技场） */
+  rank: number | null;
+  /** 名次的文字说明，避免把视频榜名次当成分数 */
+  valueLabel: string;
+  source: string;
+  sourceUrl: string | null;
+  measuredAt: string | null;
+}
+
+export interface VideoDataset {
+  models: VideoModel[];
+  prices: VideoPrice[];
+  scores: VideoScore[];
+}

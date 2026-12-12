@@ -13832,5 +13832,71 @@
       "quote": "qwen4-max — Batch 单价（每百万 Token） API 输入输出 Batch File 5元 15元 Batch Chat（限时 5 折）原价 10元 原价 30元 | 模型价格页：若模型支持Batch调用，其输入和输出Token单价均按实时推理价格的50%计费",
       "pageUpdatedAt": "2026-11-25 11:34:28"
     }
+  },
+  {
+    "billingMode": "payg",
+    "tier": {
+      "kind": "none"
+    },
+    "tierLabel": null,
+    "promotional": false,
+    "promoNote": null,
+    "packageQuota": null,
+    "packageQuotaUnit": "mixed",
+    "packagePeriod": null,
+    "packagePrice": null,
+    "packageTierName": null,
+    "packageMerged": null,
+    "packageManualActivation": null,
+    "packageCalls": null,
+    "packageIncludes": null,
+    "modelId": "gpt-6-3-astra",
+    "vendorModelId": "gpt-6.3-astra",
+    "channelId": "openai",
+    "currency": "USD",
+    "input": 8,
+    "cacheRead": 0.4,
+    "cacheWrite": 10,
+    "output": 40,
+    "note": "标准档（≤272K 输入），每 1M tokens 计价，与 GPT-6.2 Astra 持平：$8 输入 / $0.40 缓存输入 / $40 输出。30 分钟缓存写入 $10/MTok（沿用 6.2 口径，本次两篇取证文未逐字给出 6.3 的 cacheWrite，标注为沿用值）；官方另有 12 小时缓存写入档、Batch/Fast 等档位，均不参与标准档均价与最低价。12-11 发布，API 名 gpt-6.3-astra；原生音视频理解、持续模式（最长 24h）。",
+    "evidence": {
+      "sourceUrl": "https://news.qq.com/rain/a/20261212A05HJD00",
+      "fetchedAt": "2026-12-12T09:13:45.745Z",
+      "quote": "API基础定价与GPT-6.2 Astra保持一致：每百万输入Token收费8美元，缓存输入0.40美元，输出40美元。标准模式和快速模式的响应速度均提升25%。开发者可以通过API调用模型，名称为gpt-6.3-astra。",
+      "pageUpdatedAt": null
+    }
+  },
+  {
+    "billingMode": "payg",
+    "tier": {
+      "kind": "none"
+    },
+    "tierLabel": null,
+    "promotional": false,
+    "promoNote": null,
+    "packageQuota": null,
+    "packageQuotaUnit": "mixed",
+    "packagePeriod": null,
+    "packagePrice": null,
+    "packageTierName": null,
+    "packageMerged": null,
+    "packageManualActivation": null,
+    "packageCalls": null,
+    "packageIncludes": null,
+    "modelId": "minimax-m4",
+    "vendorModelId": "MiniMax-M4",
+    "channelId": "minimax",
+    "currency": "CNY",
+    "input": 5,
+    "cacheRead": 0.3,
+    "cacheWrite": null,
+    "output": 20,
+    "note": "MiniMax 官方国内 API 刊例价，每 1M tokens：输入 5 元 / 输出 20 元 / 缓存读取 0.3 元。官网未列缓存写入价，cacheWrite 记 null。「永久五折」类促销不是 M4 的档位，本条为刊例价。海外 API 另价（$0.8/$3.1/$0.05），因本站国内刊例价口径不混币种，海外价记在 note 不单独建记录。",
+    "evidence": {
+      "sourceUrl": "https://www.stcn.com/article/detail/4367565.html",
+      "fetchedAt": "2026-12-12T09:13:45.745Z",
+      "quote": "定价方面，M4国内API每百万Token输入5元、输出20元、缓存读取0.3元；海外API输入0.8美元、输出3.1美元、缓存读取0.05美元。",
+      "pageUpdatedAt": null
+    }
   }
 ]

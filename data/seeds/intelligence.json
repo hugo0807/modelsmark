@@ -271,7 +271,7 @@
     "outputTokensPerSec": null,
     "source": "Artificial Analysis Intelligence Index v5",
     "measuredAt": "2026-11-13",
-    "note": "AA v5 榜首；max effort 单任务成本约 $26.5，约为 Opus 5.5 (max) 的 2.6 倍。",
+    "note": "AA v5 榜首；max effort 单任务成本约 $26.5，约为 Opus 5.5 (max) 的 2.6 倍。 【2026-12-12 补记】AA v5.0.2 榜单 Fable 5.2 为 64.8（仍居首），GPT-6.3 Astra 64.0 次之；站内主分沿用 AA v5（11-13）的 65，不覆盖。",
     "aaName": "Claude Fable 5.2 (max)"
   },
   {
@@ -440,5 +440,27 @@
     "source": "Artificial Analysis（v5.0.2 与站内 v5.0.1 口径不同，未并入）",
     "measuredAt": "2026-11-30",
     "note": "Artificial Analysis 官方模型页（https://artificialanalysis.ai/models/qwen4-max）逐字给出「Artificial Analysis Intelligence Index v5.0.2」= 43（#51/95），以及 $3.27/task、97 tok/s、首答 69.06s、18.0 min/task。但站内现有榜单为 v5 / v5.0.1 快照（Fable 5.2=65 等），而 v5.0.2 换用了 9 项新评测（含 Terminal-Bench **4.1**、FrontierCode-AA 2.0、AA-Omniscience v1.1 等），题目集与权重均不同，直接并入首页「能力指数最高」横比即混口径。按不混口径、不用推测值占位原则，index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null，详情页走「评测机构暂未覆盖」分支；待站内全量升到 v5.0.2 时统一回填。阿里官方对比图里的 Terminal-Bench 4.0 48.5 / DeepSWE 75.7 / HLE 51.7 等属**厂商自测**且为二手转录，不混入站内 AA 口径基准表，本次不写 benchmarks.json / scores.json，四项基准柱图不渲染（不补造数据）。"
+  },
+  {
+    "modelId": "gpt-6-3-astra",
+    "index": 64,
+    "rank": 2,
+    "costPerTaskUsd": 6.13,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis Intelligence Index v5.0.2（第三方评测）",
+    "measuredAt": "2026-12-11",
+    "aaName": "GPT-6.3 Astra (max)",
+    "note": "AA v5.0.2 综合指数 64.0、位列第二（第一为 Claude Fable 5.2 的 64.8），max 档单任务成本 $6.13（Fable 5.2 为 $26.54，约 1/4）。多项来源一致：腾讯新闻逐字转录 AA 数据「取得64.0分，位列第二，略低于Claude Fable 5.2的64.8分」「Astra单项任务成本为6.13美元」。与站内 AA v5（11-13）的 Fable 65 / Opus 59 是不同小版本，不直接横比排名。"
+  },
+  {
+    "modelId": "minimax-m4",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": null,
+    "measuredAt": null,
+    "aaName": null,
+    "note": "Artificial Analysis 暂未收录 M4 综合智能指数。官方技术报告称 30 项基准中 27 项开源权重第一，但无一项全场第一；不能据此推算 AA 指数，故留空。"
   }
 ]

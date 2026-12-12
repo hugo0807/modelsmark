@@ -1,0 +1,422 @@
+[
+  {
+    "modelId": "happyhorse-1-1",
+    "channelId": "fal",
+    "channelName": "fal（海外平台）",
+    "currency": "USD",
+    "resolution": "720P",
+    "pricePerSecond": 0.14,
+    "tierLabel": "标准",
+    "note": "HappyHorse 1.1 在 fal 的 720P 价格为 $0.14/秒；1.0 版同价。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://ai-studio.video/zh/blog/happy-horse-ai-video-generator",
+      "fetchedAt": "2026-12-12T09:14:07.416Z",
+      "quote": "fal API 价格(720p) 每秒 $0.14（Happy Horse 1.0 / 1.1 相同）"
+    }
+  },
+  {
+    "modelId": "happyhorse-1-1",
+    "channelId": "fal",
+    "channelName": "fal（海外平台）",
+    "currency": "USD",
+    "resolution": "1080P",
+    "pricePerSecond": 0.18,
+    "tierLabel": "标准",
+    "note": "HappyHorse 1.1 在 fal 的 1080P 价格降为 $0.18/秒（1.0 版为 $0.28/秒）。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://ai-studio.video/zh/blog/happy-horse-ai-video-generator",
+      "fetchedAt": "2026-12-12T09:14:07.416Z",
+      "quote": "fal API 价格(1080p) Happy Horse 1.0 每秒 $0.28 / 1.1 每秒 $0.18"
+    }
+  },
+  {
+    "modelId": "magi-2",
+    "channelId": "sandai",
+    "channelName": "Sand.ai 官方",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 0.5,
+    "tierLabel": "标准",
+    "note": "MAGI-2 官方定价 ¥0.5/秒（1080P），一段 30 秒视频约 15 元。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://www.cnstock.com/commonDetail/833387",
+      "fetchedAt": "2026-12-12T09:14:07.416Z",
+      "quote": "模型参数量480B同期尺寸最大,支持原生30秒的1080P视频及音频生成,定价为每秒0.5元。按公布定价计算,生成一段30秒的1080P视频仅需15元。"
+    }
+  },
+  {
+    "modelId": "seedance-2-0",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.46,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.0 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.0 折合价格（元/秒） 0.46 0.99 2.48 5.05（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-0",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.99,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.0 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.0 折合价格（元/秒） 0.46 0.99 2.48 5.05（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-0",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 2.48,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.0 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.0 折合价格（元/秒） 0.46 0.99 2.48 5.05（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-0",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "4K",
+    "pricePerSecond": 5.05,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.0 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.0 折合价格（元/秒） 0.46 0.99 2.48 5.05（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-5",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.67,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.5 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.5 折合价格（元/秒） 0.67 1.51 3.74 6.03（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-5",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 1.51,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.5 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.5 折合价格（元/秒） 0.67 1.51 3.74 6.03（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-5",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 3.74,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.5 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.5 折合价格（元/秒） 0.67 1.51 3.74 6.03（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "seedance-2-5",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（折合价）",
+    "currency": "CNY",
+    "resolution": "4K",
+    "pricePerSecond": 6.03,
+    "tierLabel": "标准",
+    "note": "火山方舟按 token 计费；该折合价来自官方 5 秒 16:9 样片示例（输入不含视频），非固定每秒费率。Seedance 2.5 底层单价：480p/720p 70 元/M token、1080p 77、4K 31。",
+    "evidence": {
+      "sourceUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "Seedance-2.5 折合价格（元/秒） 0.67 1.51 3.74 6.03（480p/720p/1080p/4K）；价格均按 16:9、输出视频时长 5 秒估算"
+    }
+  },
+  {
+    "modelId": "wan-3-0",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.3,
+    "tierLabel": "标准",
+    "note": "官方原价，输入视频与输出视频均按秒计费、失败不计费；发布期 7 折活动价未录入。",
+    "evidence": {
+      "sourceUrl": "https://www.aliyun.com/product/news/30378",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "wan3.0-video 无需申请即可直接调用，480P/720P/1080P 价格分别为 0.3/0.6/1.2 元/秒，失败不计费，并提供 Prime 优速推理服务。"
+    }
+  },
+  {
+    "modelId": "wan-3-0",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.6,
+    "tierLabel": "标准",
+    "note": "官方原价，输入视频与输出视频均按秒计费、失败不计费；发布期 7 折活动价未录入。",
+    "evidence": {
+      "sourceUrl": "https://www.aliyun.com/product/news/30378",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "wan3.0-video 无需申请即可直接调用，480P/720P/1080P 价格分别为 0.3/0.6/1.2 元/秒，失败不计费，并提供 Prime 优速推理服务。"
+    }
+  },
+  {
+    "modelId": "wan-3-0",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 1.2,
+    "tierLabel": "标准",
+    "note": "官方原价，输入视频与输出视频均按秒计费、失败不计费；发布期 7 折活动价未录入。",
+    "evidence": {
+      "sourceUrl": "https://www.aliyun.com/product/news/30378",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "wan3.0-video 无需申请即可直接调用，480P/720P/1080P 价格分别为 0.3/0.6/1.2 元/秒，失败不计费，并提供 Prime 优速推理服务。"
+    }
+  },
+  {
+    "modelId": "wan-3-0-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.45,
+    "tierLabel": "Prime 优速",
+    "note": "Prime 优速推理原价；计费时长 = 输入视频时长 + 输出视频时长。资源紧张时可能降级按 wan3.0-video 标准单价计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-0-video-prime",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.8 每秒。计费规则：输入视频和输出视频均按秒数计费。"
+    }
+  },
+  {
+    "modelId": "wan-3-0-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.9,
+    "tierLabel": "Prime 优速",
+    "note": "Prime 优速推理原价；计费时长 = 输入视频时长 + 输出视频时长。资源紧张时可能降级按 wan3.0-video 标准单价计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-0-video-prime",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.8 每秒。计费规则：输入视频和输出视频均按秒数计费。"
+    }
+  },
+  {
+    "modelId": "wan-3-0-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 1.8,
+    "tierLabel": "Prime 优速",
+    "note": "Prime 优速推理原价；计费时长 = 输入视频时长 + 输出视频时长。资源紧张时可能降级按 wan3.0-video 标准单价计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-0-video-prime",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.8 每秒。计费规则：输入视频和输出视频均按秒数计费。"
+    }
+  },
+  {
+    "modelId": "minimax-h3",
+    "channelId": "minimax-official",
+    "channelName": "MiniMax 开放平台官方",
+    "currency": "CNY",
+    "resolution": "768P",
+    "pricePerSecond": 0.5,
+    "tierLabel": "标准",
+    "note": "官方输出视频每秒价；输入视频按所选输出分辨率同价另计，图片前 5 张免费、超出 ¥0.20/张。音频输入免费。",
+    "evidence": {
+      "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "MiniMax-H3 画质优先，适合高品质视频创作：2K 输出视频 ¥0.80/秒、输入视频 ¥0.80/秒；768P 输出视频 ¥0.50/秒、输入视频 ¥0.50/秒。"
+    }
+  },
+  {
+    "modelId": "minimax-h3",
+    "channelId": "minimax-official",
+    "channelName": "MiniMax 开放平台官方",
+    "currency": "CNY",
+    "resolution": "2K",
+    "pricePerSecond": 0.8,
+    "tierLabel": "标准",
+    "note": "官方输出视频每秒价；输入视频按所选输出分辨率同价另计，图片前 5 张免费、超出 ¥0.20/张。音频输入免费。",
+    "evidence": {
+      "sourceUrl": "https://platform.minimax.cn/docs/pricing/overview",
+      "fetchedAt": "2026-12-12T09:23:31.867Z",
+      "quote": "MiniMax-H3 画质优先，适合高品质视频创作：2K 输出视频 ¥0.80/秒、输入视频 ¥0.80/秒；768P 输出视频 ¥0.50/秒、输入视频 ¥0.50/秒。"
+    }
+  },
+  {
+    "modelId": "happyhorse-1-1",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（北京·人民币）",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.45,
+    "tierLabel": "标准",
+    "note": "阿里云百炼华北2（北京）官方原价，不含限时优惠；与 fal 的美元价为不同渠道，不可直接横比。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happyhorse-1-1-t2v",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.2 每秒。本文仅展示模型调用原价，不包含限时优惠等活动信息。"
+    }
+  },
+  {
+    "modelId": "happyhorse-1-1",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（北京·人民币）",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.9,
+    "tierLabel": "标准",
+    "note": "阿里云百炼华北2（北京）官方原价，不含限时优惠；与 fal 的美元价为不同渠道，不可直接横比。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happyhorse-1-1-t2v",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.2 每秒。本文仅展示模型调用原价，不包含限时优惠等活动信息。"
+    }
+  },
+  {
+    "modelId": "happyhorse-1-1",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（北京·人民币）",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 1.2,
+    "tierLabel": "标准",
+    "note": "阿里云百炼华北2（北京）官方原价，不含限时优惠；与 fal 的美元价为不同渠道，不可直接横比。按生成秒数计费，非 token。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happyhorse-1-1-t2v",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（480P）0.45 每秒；视频生成（720P）0.9 每秒；视频生成（1080P）1.2 每秒。本文仅展示模型调用原价，不包含限时优惠等活动信息。"
+    }
+  },
+  {
+    "modelId": "happywan",
+    "channelId": "aliyun-bailian",
+    "channelName": "千问AI平台 / 阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.3,
+    "tierLabel": "标准",
+    "note": "标准版视频输入与输出同价；输入视频时长与输出视频时长均按秒计费，失败不计费。45 秒满时长输出成本：480P ¥13.5 / 720P ¥27 / 1080P ¥54。",
+    "evidence": {
+      "sourceUrl": "https://www.qianwenai.com/models/happywan",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）¥0.3每秒；视频生成（输出分辨率720P）¥0.6每秒；视频生成（输出分辨率1080P）¥1.2每秒。输入视频和输出视频均按时长计费，价格由输出视频分辨率决定"
+    }
+  },
+  {
+    "modelId": "happywan",
+    "channelId": "aliyun-bailian",
+    "channelName": "千问AI平台 / 阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.6,
+    "tierLabel": "标准",
+    "note": "标准版视频输入与输出同价；输入视频时长与输出视频时长均按秒计费，失败不计费。45 秒满时长输出成本：480P ¥13.5 / 720P ¥27 / 1080P ¥54。",
+    "evidence": {
+      "sourceUrl": "https://www.qianwenai.com/models/happywan",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）¥0.3每秒；视频生成（输出分辨率720P）¥0.6每秒；视频生成（输出分辨率1080P）¥1.2每秒。输入视频和输出视频均按时长计费，价格由输出视频分辨率决定"
+    }
+  },
+  {
+    "modelId": "happywan",
+    "channelId": "aliyun-bailian",
+    "channelName": "千问AI平台 / 阿里云百炼官方",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 1.2,
+    "tierLabel": "标准",
+    "note": "标准版视频输入与输出同价；输入视频时长与输出视频时长均按秒计费，失败不计费。45 秒满时长输出成本：480P ¥13.5 / 720P ¥27 / 1080P ¥54。",
+    "evidence": {
+      "sourceUrl": "https://www.qianwenai.com/models/happywan",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）¥0.3每秒；视频生成（输出分辨率720P）¥0.6每秒；视频生成（输出分辨率1080P）¥1.2每秒。输入视频和输出视频均按时长计费，价格由输出视频分辨率决定"
+    }
+  },
+  {
+    "modelId": "happywan-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（Prime 优速）",
+    "currency": "CNY",
+    "resolution": "480P",
+    "pricePerSecond": 0.45,
+    "tierLabel": "Prime 优速·输出价",
+    "note": "此为输出视频每秒价；视频输入另按 60% 计费（480P ¥0.27 / 720P ¥0.54 / 1080P ¥1.08 每秒）。输入与输出均按秒计，失败不计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-prime",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）0.45 每秒；视频生成（输出分辨率720P）0.9 每秒；视频生成（输出分辨率1080P）1.8 每秒。视频输入（输出分辨率480P）0.27 每秒；视频输入（输出分辨率720P）0.54 每秒；视频输入（输出分辨率1080P）1.08 每秒。"
+    }
+  },
+  {
+    "modelId": "happywan-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（Prime 优速）",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 0.9,
+    "tierLabel": "Prime 优速·输出价",
+    "note": "此为输出视频每秒价；视频输入另按 60% 计费（480P ¥0.27 / 720P ¥0.54 / 1080P ¥1.08 每秒）。输入与输出均按秒计，失败不计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-prime",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）0.45 每秒；视频生成（输出分辨率720P）0.9 每秒；视频生成（输出分辨率1080P）1.8 每秒。视频输入（输出分辨率480P）0.27 每秒；视频输入（输出分辨率720P）0.54 每秒；视频输入（输出分辨率1080P）1.08 每秒。"
+    }
+  },
+  {
+    "modelId": "happywan-prime",
+    "channelId": "aliyun-bailian",
+    "channelName": "阿里云百炼官方（Prime 优速）",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 1.8,
+    "tierLabel": "Prime 优速·输出价",
+    "note": "此为输出视频每秒价；视频输入另按 60% 计费（480P ¥0.27 / 720P ¥0.54 / 1080P ¥1.08 每秒）。输入与输出均按秒计，失败不计费。",
+    "evidence": {
+      "sourceUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-prime",
+      "fetchedAt": "2026-12-12T09:41:01.708Z",
+      "quote": "视频生成（输出分辨率480P）0.45 每秒；视频生成（输出分辨率720P）0.9 每秒；视频生成（输出分辨率1080P）1.8 每秒。视频输入（输出分辨率480P）0.27 每秒；视频输入（输出分辨率720P）0.54 每秒；视频输入（输出分辨率1080P）1.08 每秒。"
+    }
+  }
+]

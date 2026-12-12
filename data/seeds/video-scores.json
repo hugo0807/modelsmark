@@ -1,0 +1,38 @@
+[
+  {
+    "modelId": "happyhorse-1-1",
+    "benchmarkId": "aa-video-arena",
+    "rank": 1,
+    "valueLabel": "T2V/I2V 匿名登顶（2026-04，1.0 版）",
+    "source": "Artificial Analysis Video Arena（视频榜，与文本智能指数不同口径）",
+    "sourceUrl": "https://scenemixer.com/guides/happyhorse-ai-video-model",
+    "measuredAt": "2026-04-10"
+  },
+  {
+    "modelId": "magi-2",
+    "benchmarkId": "aa-video-arena",
+    "rank": 1,
+    "valueLabel": "I2V（图生视频）全球第一（2026-11）",
+    "source": "Artificial Analysis 视频生成榜 I2V 维度（与文本智能指数不同口径）",
+    "sourceUrl": "https://www.wangsu.com/news/content/news/4355",
+    "measuredAt": "2026-11-25"
+  },
+  {
+    "modelId": "minimax-h3",
+    "benchmarkId": "aa-video-edit",
+    "rank": 1,
+    "valueLabel": "AA 视频模型榜·视频编辑能力全球第一（2026-07）",
+    "source": "Artificial Analysis 视频模型榜 编辑能力项（与文本智能指数不同口径）",
+    "sourceUrl": "https://finance.cnr.cn/ycbd/20260731/t20260731_527738934.shtml",
+    "measuredAt": "2026-07-31"
+  },
+  {
+    "modelId": "happywan",
+    "benchmarkId": "higgsfield-arena",
+    "rank": 1,
+    "valueLabel": "Higgsfield Arena 视频榜登顶（发布前代号 Black Falcon）",
+    "source": "Higgsfield Arena 视频竞技场（第三方，非 Artificial Analysis）",
+    "sourceUrl": "https://www.cls.cn/detail/2556546",
+    "measuredAt": "2026-12-08"
+  }
+]

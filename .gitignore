@@ -64,3 +64,6 @@ data/validate-report.json
 .next_v3/
 .next_tmp/
 .out_bak/
+
+# WorkBuddy 会话记忆（本地私有，不入库）
+.workbuddy/

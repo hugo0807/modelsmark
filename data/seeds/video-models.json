@@ -1,0 +1,189 @@
+[
+  {
+    "id": "happyhorse-1-1",
+    "name": "HappyHorse 1.1",
+    "vendor": "阿里巴巴 · 淘天未来生活实验室",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-06-22",
+    "params": "15B",
+    "openWeights": false,
+    "maxDurationSec": 15,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "原生音画同生成、7 语言口型同步；4 月以 1.0 版在 AA 视频竞技场匿名登顶",
+    "docsUrl": "https://ai-studio.video/zh/blog/happy-horse-ai-video-generator",
+    "note": "视频生成模型，按秒计费，不参与 token 比价。1.0（2026-04）→ 1.1（2026-06-22）改进多参考图一致性与音画同步、新增 4 种画面比例。阿里云百炼（北京）另有 480P 档；fal 为美元价、百炼为人民币价，渠道与币种不同不可直接横比。截至 2026-12-12 品牌已并入 HappyWan 线。"
+  },
+  {
+    "id": "magi-2",
+    "name": "MAGI-2",
+    "vendor": "Sand.ai",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-11-25",
+    "params": "480B",
+    "activeParams": "28B",
+    "openWeights": false,
+    "maxDurationSec": 30,
+    "resolutions": [
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "AA 榜单 I2V（图生视频）全球第一；原生 30 秒 1080P 带音频；50ms 级精准切镜；多模态参考最多 20 份素材",
+    "docsUrl": "https://www.cnstock.com/commonDetail/833387",
+    "note": "视频生成模型，按秒计费，不参与 token 比价。总参 114B→480B、每视频 token 激活 6B→28B、训练数据约 3 倍。Sand.ai 承诺尽快开放权重（截至本快照未开放）。已完成海光、摩尔线程国产芯片适配。"
+  },
+  {
+    "id": "seedance-2-0",
+    "name": "Seedance 2.0",
+    "vendor": "字节跳动 · Seed / 火山方舟",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-02-07",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 15,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P",
+      "4K"
+    ],
+    "nativeAudio": true,
+    "superior": "4–15 秒、最高 4K、24fps；支持图文音视频参考、视频编辑与延长",
+    "docsUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+    "note": "火山方舟底层按 token 计费；本页折合价取官方「16:9、输出 5 秒、输入不含视频」示例，不是固定每秒费率。带输入视频时另有计费，且存在最低 token 用量限制。"
+  },
+  {
+    "id": "seedance-2-5",
+    "name": "Seedance 2.5",
+    "vendor": "字节跳动 · Seed / 火山方舟",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-07-31",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 30,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P",
+      "4K"
+    ],
+    "nativeAudio": true,
+    "superior": "4–30 秒长镜头、最高 4K、24fps；全模态参考（最多 30 图/10 视频/10 音频），支持编辑与延长",
+    "docsUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/ark/model-pricing",
+    "note": "火山方舟底层按 token 计费；本页折合价取官方「16:9、输出 5 秒、输入不含视频」示例，不是固定每秒费率。带参考视频时按输入+输出 token 计费，且有最低 token 用量限制。2.5-flash 未单列。"
+  },
+  {
+    "id": "wan-3-0",
+    "name": "Wan3.0 Video",
+    "vendor": "阿里巴巴 · 阿里云百炼",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-08-24",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 30,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "原生 30 秒长叙事、最高 1080P；支持图文音视频/文档/网页输入，最多 10 图 + 5 视频 + 5 音频参考",
+    "docsUrl": "https://www.aliyun.com/product/news/30378",
+    "note": "按秒计费，输入视频与输出视频均计时长，失败不计费。本表录官方原价，发布期 7 折促销价不录入。"
+  },
+  {
+    "id": "wan-3-0-prime",
+    "name": "Wan3.0-Video-Prime",
+    "vendor": "阿里巴巴 · 阿里云百炼",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-08-24",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 30,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "Wan3.0 优速版：能力对齐标准版、30fps、端到端速度显著提升；最长 30 秒 1080P",
+    "docsUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/wan3-0-video-prime",
+    "note": "Prime 原价约为标准版 1.5 倍。计费时长 = 输入视频时长 + 输出视频时长；资源紧张时可能降级按标准版单价计费。"
+  },
+  {
+    "id": "minimax-h3",
+    "name": "MiniMax H3",
+    "vendor": "MiniMax",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-07-31",
+    "params": null,
+    "activeParams": null,
+    "openWeights": true,
+    "maxDurationSec": 15,
+    "resolutions": [
+      "768P",
+      "2K"
+    ],
+    "nativeAudio": true,
+    "superior": "通用全模态生成，原生双声道音画同出；最高 15 秒 2K；AA 视频榜「视频编辑能力」全球第一",
+    "docsUrl": "https://platform.minimax.cn/docs/pricing/overview",
+    "note": "官方称首款开源多模态生成模型，发布时宣布近期开放权重。输入视频按输出分辨率同价另计；图片前 5 张免费、超出 ¥0.20/张（本表未列）。H3-Highspeed / Lite 未单列。"
+  },
+  {
+    "id": "happywan",
+    "name": "HappyWan",
+    "vendor": "阿里巴巴 · ATH 多模态生成实验室 / 百炼",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-12-08",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 45,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "全球首个单段直出 45 秒；最多 70 组全模态参考（50 图/10 视频/10 音频）；时间戳精准编辑、数十种语言方言",
+    "docsUrl": "https://www.qianwenai.com/models/happywan",
+    "note": "Wan 与 HappyHorse 双线合并后的首款模型，发布前代号 Black Falcon 在 Higgsfield Arena 登顶。标准版视频输入与输出同价，均按秒计费、失败不计费；本表未录入发布期促销价。"
+  },
+  {
+    "id": "happywan-prime",
+    "name": "HappyWan Prime",
+    "vendor": "阿里巴巴 · ATH 多模态生成实验室 / 百炼",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-12-08",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 45,
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "nativeAudio": true,
+    "superior": "HappyWan 优速版：能力对齐标准版、任务完成更快；输出价高 50%，但视频输入价仅为输出的 60%",
+    "docsUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-prime",
+    "note": "输出与输入分别计价：输出 ¥0.45/0.9/1.8 每秒，视频输入 ¥0.27/0.54/1.08 每秒（480P/720P/1080P）。本表 pricePerSecond 取输出价，输入价见明细说明。均按视频秒数计费，失败不计费。"
+  }
+]
