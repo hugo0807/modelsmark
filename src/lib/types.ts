@@ -235,14 +235,9 @@ export interface NormalizedPrice {
   cacheReadCny: number | null;
   cacheWriteCny: number | null;
   outputCny: number | null;
-  /**
-   * 3:1 输入输出混合价（每百万 token，人民币）
-   * 公式：(3 × input + 1 × output) / 4
-   * 这是横向比价的主指标
-   */
-  blendedCny: number | null;
-  /** 相对官方价的溢价率（0.26 表示贵 26%），官方渠道为 0 */
-  premiumRate: number | null;
+  /* 2026-12-19 起不再派生 3:1 混合价与溢价率：
+   * 固定配比忽略缓存读价（折扣达 20–120 倍），无客观标准。
+   * 站内只展示厂商公布的输入 / 缓存读 / 输出三项原价。 */
   tier: TierCondition;
   tierLabel: string | null;
   /** 证据锚点（随记录透传，供前端做来源链接） */
@@ -270,29 +265,15 @@ export interface NormalizedPrice {
 // ───────────────────────────────────────────
 
 /**
- * 模型维度的聚合结果 —— 首页矩阵与模型详情页的直接输入。
+ * 模型维度的聚合结果 —— 首页榜单与模型详情页的直接输入。
  * 一个模型 = 一条记录，内含它分布在各渠道的价格。
  */
 export interface ModelAggregate {
   model: Model;
-  /** 该模型所有渠道的按量价（已按混合价升序） */
+  /** 该模型所有渠道的按量价（已按输入价升序） */
   paygPrices: NormalizedPrice[];
   /** 该模型所有渠道的套餐价 */
   packagePrices: NormalizedPrice[];
-  /** 官方渠道的混合价（对比基准），无官方价则为 null */
-  officialBlendedCny: number | null;
-  /** 云厂商渠道的混合价均值（矩阵 X 轴口径） */
-  cloudAvgCny: number | null;
-  /** 参与云厂商均值的渠道数 */
-  cloudCount: number;
-  /** 全渠道最低混合价 */
-  lowestBlendedCny: number | null;
-  /** 全渠道最高混合价（标准档口径） */
-  highestBlendedCny: number | null;
-  /** 渠道价差倍数 = 最高 ÷ 最低 */
-  priceSpread: number | null;
-  /** 达成最低价的渠道名 */
-  lowestChannelName: string | null;
   /** 智能指数 */
   intelligence: IntelligenceScore | null;
   /** 基准分数 */
@@ -425,9 +406,9 @@ export interface PriceChange {
   billingMode: BillingMode;
   /** 变动类型 */
   kind: 'price' | 'added' | 'removed' | 'promo_started' | 'promo_ended';
-  /** 变动前价格（人民币混合价） */
+  /** 变动前价格（人民币；历史数据，早期按 3:1 混合价记，2026-12-19 起不再生成此字段） */
   fromCny: number | null;
-  /** 变动后价格（人民币混合价） */
+  /** 变动后价格（人民币；同上） */
   toCny: number | null;
   /** 变动幅度比例，0.5 表示涨 50% */
   delta: number | null;
@@ -475,7 +456,7 @@ export interface Dataset {
 /*
  * 视频模型按「每秒生成时长」计费，与 token 定价口径完全不同，
  * 因此独立于 Model / PriceRecord / Dataset，单独成域、单独展示（/video）。
- * 目的：不污染首页均价、性价比矩阵与成本计算器的 ¥/M tokens 体系。
+ * 目的：不污染首页价格榜与成本计算器的 ¥/M tokens 体系。
  */
 
 export interface VideoModel {

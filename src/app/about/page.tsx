@@ -38,16 +38,13 @@ const PRICE_TERMS: GlossaryKey[] = [
   'input',
   'cacheRead',
   'output',
-  'blended',
   'standardTier',
-  'official',
-  'spread',
   'package',
   'usdCny',
   'snapshot',
 ];
 
-const INTELLIGENCE_TERMS: GlossaryKey[] = ['intelligence', 'value'];
+const INTELLIGENCE_TERMS: GlossaryKey[] = ['intelligence'];
 
 /**
  * 口径唯一来源页。
@@ -106,7 +103,7 @@ export default function AboutPage() {
       </div>
 
       <div className="section-title">
-        能力与性价比 <span className="sub">「更划算」是怎么算出来的</span>
+        能力指数 <span className="sub">哪个模型更强</span>
       </div>
       <div className="term-grid">
         {INTELLIGENCE_TERMS.map((k) => {

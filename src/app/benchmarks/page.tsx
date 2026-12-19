@@ -118,8 +118,8 @@ export default function BenchmarksPage() {
           Claude 系列分数可能含回退调用（fallback），GPT 系列可能计入内容安全拦截（cyberguards）。
         </p>
         <p>
-          <strong>别只看一项</strong>：单一基准不能代表综合能力。选模型时请回到首页的性价比矩阵，
-          把「能力指数」与「3:1 混合价」一起看。
+          <strong>别只看一项</strong>：单一基准不能代表综合能力。选模型时请回到首页看能力指数与
+          输入 / 缓存读 / 输出三项原价，再到成本估算页按自己的用量配比算总成本。
         </p>
       </div>
     </>

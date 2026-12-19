@@ -1,17 +1,17 @@
 /**
  * 派生层 —— 排名、结论、渠道榜、成本估算。
  *
- * 为什么单独一层：
- * 之前排名算法写在 page.tsx 里（首页那段「有指数的排前面」的排序），
- * 导致同一个「性价比最优」在首页和榜单里口径不一致，改一处漏一处。
- * 现在页面层只做组装，所有「谁排第一」的判断都在这里，且只有一份实现。
- *
  * 全部是纯函数：输入 Dataset，输出可直接渲染的精简结构。
+ *
+ * 2026-12-19 起移除「3:1 混合价」及其派生指标（性价比 ¥/分、溢价率）：
+ * 固定配比忽略缓存读价、无客观标准。价格类榜单改为直接按厂商公布的
+ * 输入单价排名，并同时展示缓存读 / 输出三项原价；综合成本交给成本估算页
+ * 按用户自己的配比与缓存命中率计算。
  */
 
 import type { Channel, Dataset, ModelAggregate, NormalizedPrice } from './types';
 import type { TableRow } from '../components/common/DataTable';
-import { blendedPrice, isStandardTier, round2, round4 } from './compute';
+import { isStandardTier, round2 } from './compute';
 
 // ───────────────────────────────────────────
 // 首页主表行 —— 传给客户端 DataTable 的精简结构
@@ -22,16 +22,12 @@ export interface ModelRow {
   name: string;
   vendor: string;
   origin: 'domestic' | 'overseas';
-  /** 该模型全渠道最低价渠道的三项价格（标准档） */
+  /** 该模型最低输入价渠道的三项原价（标准档） */
   input: number | null;
   cacheRead: number | null;
   output: number | null;
-  /** 3:1 混合价 */
-  blended: number | null;
   /** 能力指数，未收录为 null */
   index: number | null;
-  /** 性价比 = 混合价 ÷ 指数，¥/分，越小越划算 */
-  value: number | null;
   /** 有报价的渠道数 */
   channels: number;
   /** 筛选标签 */
@@ -41,14 +37,13 @@ export interface ModelRow {
 /**
  * 把聚合结果摊成表格行。
  *
- * 价格取「该模型最低价渠道」的标准档三项价 —— 与模型详情页的口径一致，
+ * 价格取「该模型最低输入价渠道」的三项原价 —— 与模型详情页口径一致，
  * 用户在首页看到的 ¥1.10 点进去能找到对应渠道，不会两个页面对不上。
  */
 export function buildModelRows(ds: Dataset): ModelRow[] {
   return ds.aggregates.map((a) => {
     const lowest = lowestStandardRow(a);
     const index = a.intelligence?.index ?? null;
-    const blended = a.lowestBlendedCny;
     return {
       id: a.model.id,
       name: a.model.name,
@@ -57,23 +52,17 @@ export function buildModelRows(ds: Dataset): ModelRow[] {
       input: lowest?.inputCny ?? null,
       cacheRead: lowest?.cacheReadCny ?? null,
       output: lowest?.outputCny ?? null,
-      blended,
       index,
-      value: blended != null && index != null && index > 0 ? round4(blended / index) : null,
       channels: countChannels(a.paygPrices),
-      tags: [
-        a.model.origin,
-        index != null ? 'intel' : 'no-intel',
-        a.priceSpread != null && a.priceSpread >= 2 ? 'wide-spread' : '',
-      ].filter(Boolean),
+      tags: [a.model.origin, index != null ? 'intel' : 'no-intel'].filter(Boolean),
     };
   });
 }
 
-/** 取该模型最低混合价的那条标准档记录 */
+/** 取该模型输入价最低的那条标准档记录 */
 function lowestStandardRow(a: ModelAggregate): NormalizedPrice | null {
-  const rows = a.paygPrices.filter((p) => p.blendedCny != null && isStandardTier(p));
-  const pool = rows.length ? rows : a.paygPrices.filter((p) => p.blendedCny != null);
+  const rows = a.paygPrices.filter((p) => p.inputCny != null && isStandardTier(p));
+  const pool = rows.length ? rows : a.paygPrices.filter((p) => p.inputCny != null);
   return pool[0] ?? null;
 }
 
@@ -83,11 +72,8 @@ function countChannels(prices: NormalizedPrice[]): number {
 
 /**
  * 转成 DataTable 的行格式。
- *
- * 为什么需要这一跳：ModelRow 是 interface（没有隐式索引签名），
- * 而 DataTable 的列是按 key 动态取值的，要求行对象有索引签名。
- * 显式映射一次，也顺带明确了「表格只需要这 11 个字段」，
- * 不会把domains内部的聚合对象漏到客户端组件里 —— 静态导出下这条边界很重要。
+ * ModelRow 是 interface（无隐式索引签名），而 DataTable 按 key 动态取值，
+ * 显式映射一次，明确「表格只需要这几个字段」，不把内部聚合对象漏到客户端。
  */
 export function toTableRows(rows: ModelRow[]): TableRow[] {
   return rows.map((r) => ({
@@ -98,22 +84,20 @@ export function toTableRows(rows: ModelRow[]): TableRow[] {
     input: r.input,
     cacheRead: r.cacheRead,
     output: r.output,
-    blended: r.blended,
     index: r.index,
-    value: r.value,
     channels: r.channels,
   }));
 }
 
 // ───────────────────────────────────────────
-// 三个 Top5 榜
+// 两个 Top5 榜
 // ───────────────────────────────────────────
 
 export interface RankRow {
   id: string;
   name: string;
   vendor: string;
-  /** 主数值（指数 / 混合价 / 性价比） */
+  /** 主数值（指数 / 输入价） */
   value: number | null;
   /** 价格榜的补充三列 */
   input?: number | null;
@@ -131,64 +115,53 @@ export function topByIntelligence(rows: ModelRow[], n = 5): RankRow[] {
 }
 
 /**
- * 价格最低 Top N —— 按 3:1 混合价升序。
- * 同时把输入 / 缓存读 / 输出三项一起带出：
- * 只给一个混合价，用户无法判断这个价是怎么来的，也无法按自己的负载重算。
+ * 输入价最低 Top N —— 按厂商公布的输入单价升序。
+ * 同时带出缓存读 / 输出三列：只给一个数字，用户既看不出价怎么来的，
+ * 也没法按自己的负载重算。这里不再做任何配比混合。
  */
 export function topByPrice(rows: ModelRow[], n = 5): RankRow[] {
   return rows
-    .filter((r) => r.blended != null)
-    .sort((a, b) => (a.blended ?? Infinity) - (b.blended ?? Infinity))
+    .filter((r) => r.input != null)
+    .sort((a, b) => (a.input ?? Infinity) - (b.input ?? Infinity))
     .slice(0, n)
     .map((r) => ({
       id: r.id,
       name: r.name,
       vendor: r.vendor,
-      value: r.blended,
+      value: r.input,
       input: r.input,
       cacheRead: r.cacheRead,
       output: r.output,
     }));
 }
 
-/** 性价比最优 Top N（¥/每分指数，越小越好）；没有指数的模型不参评 */
-export function topByValue(rows: ModelRow[], n = 5): RankRow[] {
-  return rows
-    .filter((r) => r.value != null)
-    .sort((a, b) => (a.value ?? Infinity) - (b.value ?? Infinity))
-    .slice(0, n)
-    .map((r) => ({ id: r.id, name: r.name, vendor: r.vendor, value: r.value }));
-}
-
 // ───────────────────────────────────────────
-// 首页结论三卡
+// 首页结论卡
 // ───────────────────────────────────────────
 
 export interface Verdict {
-  key: 'intelligence' | 'price' | 'value';
+  key: 'intelligence' | 'price';
   title: string;
   modelId: string;
   modelName: string;
   vendor: string;
-  /** 卡片主数值的展示文本，如「71」「¥0.90」「0.021」 */
+  /** 卡片主数值的展示文本，如「71」「¥0.30」 */
   metric: string;
   metricUnit: string;
-  /** 一句话理由 —— 说明为什么是它，而不是只报个数 */
+  /** 一句话理由 */
   reason: string;
 }
 
 /**
- * 三张结论卡：能力最强 / 最便宜 / 最划算。
+ * 结论卡：能力最强 / 输入价最低。
  *
- * 文案全部由数据算出，不人工维护 —— 数据更新后结论自动跟着变，
- * 不会出现「榜单第一是 A，结论卡还写着 B」的错位。
+ * 「性价比最优」依赖固定配比混合价，已随混合价一并移除 —— 不同负载的
+ * 性价比排序完全不同，用一个配比下结论会误导。需要按自己的用量算，
+ * 请用成本估算页。
  */
 export function buildVerdicts(rows: ModelRow[]): Verdict[] {
-  const byIntel = topByIntelligence(rows, 1)[0];
-  const byPrice = topByPrice(rows, 1)[0];
-  const byValue = topByValue(rows, 1)[0];
   const out: Verdict[] = [];
-
+  const byIntel = topByIntelligence(rows, 1)[0];
   if (byIntel) {
     out.push({
       key: 'intelligence',
@@ -201,29 +174,17 @@ export function buildVerdicts(rows: ModelRow[]): Verdict[] {
       reason: `${byIntel.vendor}出品，综合能力指数 ${byIntel.value} 分，是本站收录模型里的最高分。`,
     });
   }
+  const byPrice = topByPrice(rows, 1)[0];
   if (byPrice) {
-    const cheapest = byPrice;
     out.push({
       key: 'price',
-      title: '价格最低',
-      modelId: cheapest.id,
-      modelName: cheapest.name,
-      vendor: cheapest.vendor,
-      metric: `¥${cheapest.value?.toFixed(2)}`,
-      metricUnit: '3:1 混合价 / 百万 tokens',
-      reason: `输入 ¥${cheapest.input?.toFixed(2) ?? '—'}、输出 ¥${cheapest.output?.toFixed(2) ?? '—'}，按 3:1 折算后是全网最低。`,
-    });
-  }
-  if (byValue) {
-    out.push({
-      key: 'value',
-      title: '性价比最优',
-      modelId: byValue.id,
-      modelName: byValue.name,
-      vendor: byValue.vendor,
-      metric: `¥${byValue.value?.toFixed(3)}`,
-      metricUnit: '每分能力的成本',
-      reason: `每买到 1 分能力指数只要 ¥${byValue.value?.toFixed(3)}，是能力 ÷ 价格的最优平衡点。`,
+      title: '输入价最低',
+      modelId: byPrice.id,
+      modelName: byPrice.name,
+      vendor: byPrice.vendor,
+      metric: `¥${byPrice.value?.toFixed(2)}`,
+      metricUnit: '输入价 / 百万 tokens',
+      reason: `输入 ¥${byPrice.input?.toFixed(2) ?? '—'}、缓存读 ¥${byPrice.cacheRead?.toFixed(2) ?? '—'}、输出 ¥${byPrice.output?.toFixed(2) ?? '—'}，三项均为厂商刊例原价。综合成本请按自己的配比到成本估算页计算。`,
     });
   }
   return out;
@@ -239,70 +200,32 @@ export interface ChannelRank {
   type: Channel['type'];
   /** 上架且有价的模型数 */
   coverage: number;
-  /** 该渠道全部标准档混合价的均值 */
-  avgBlended: number | null;
-  /** 平均溢价：该渠道价 ÷ 该模型全网最低价，1.0 = 永远是全场最低 */
-  avgPremium: number | null;
 }
 
 /**
- * 渠道维度聚合。
- *
- * 站内原本只有模型维度，缺少「哪家渠道整体便宜」这个视角 ——
- * 而「在哪家买」恰恰是采购决策里最实际的一问。
+ * 渠道维度聚合：以「覆盖模型数」为唯一可比指标。
+ * 均价 / 溢价原依赖 3:1 混合价，已移除 —— 不同负载下各家贵贱会反转，
+ * 单一均价无法给出可靠结论。
  */
 export function buildChannelRanks(ds: Dataset): ChannelRank[] {
-  const channelMap = new Map(ds.channels.map((c) => [c.id, c]));
-  // 每个模型的全网最低标准档混合价，用于算溢价
-  const lowestByModel = new Map<string, number>();
-  for (const a of ds.aggregates) {
-    if (a.lowestBlendedCny != null) lowestByModel.set(a.model.id, a.lowestBlendedCny);
-  }
-
-  const acc = new Map<string, { prices: number[]; premiums: number[] }>();
+  const acc = new Map<string, Set<string>>();
   for (const p of ds.prices) {
     if (p.billingMode !== 'payg') continue;
-    if (p.blendedCny == null) continue;
-    if (!isStandardTier(p)) continue;
-    const slot = acc.get(p.channelId) ?? { prices: [], premiums: [] };
-    slot.prices.push(p.blendedCny);
-    const lowest = lowestByModel.get(p.modelId);
-    if (lowest != null && lowest > 0) slot.premiums.push(p.blendedCny / lowest);
-    acc.set(p.channelId, slot);
+    if (p.inputCny == null) continue;
+    const set = acc.get(p.channelId) ?? new Set<string>();
+    set.add(p.modelId);
+    acc.set(p.channelId, set);
   }
-
-  const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
   return ds.channels
     .filter((c) => acc.has(c.id))
-    .map((c) => {
-      const slot = acc.get(c.id)!;
-      return {
-        id: c.id,
-        name: c.name,
-        type: c.type,
-        coverage: new Set(
-          ds.prices.filter((p) => p.channelId === c.id && p.blendedCny != null).map((p) => p.modelId)
-        ).size,
-        avgBlended: avg(slot.prices) != null ? round2(avg(slot.prices)!) : null,
-        avgPremium: avg(slot.premiums) != null ? round2(avg(slot.premiums)!) : null,
-      };
-    })
+    .map((c) => ({ id: c.id, name: c.name, type: c.type, coverage: acc.get(c.id)!.size }))
     .sort((a, b) => b.coverage - a.coverage);
 }
 
-/** 渠道榜三榜：覆盖最广 / 均价最低 / 溢价最高 */
+/** 覆盖最广 Top N */
 export function channelBoards(ranks: ChannelRank[], n = 5) {
-  const byCoverage = [...ranks].sort((a, b) => b.coverage - a.coverage).slice(0, n);
-  const byAvg = [...ranks]
-    .filter((r) => r.avgBlended != null)
-    .sort((a, b) => (a.avgBlended ?? Infinity) - (b.avgBlended ?? Infinity))
-    .slice(0, n);
-  const byPremium = [...ranks]
-    .filter((r) => r.avgPremium != null)
-    .sort((a, b) => (b.avgPremium ?? 0) - (a.avgPremium ?? 0))
-    .slice(0, n);
-  return { byCoverage, byAvg, byPremium };
+  return { byCoverage: [...ranks].sort((a, b) => b.coverage - a.coverage).slice(0, n) };
 }
 
 // ───────────────────────────────────────────
@@ -313,35 +236,33 @@ export interface CostEstimate {
   id: string;
   name: string;
   vendor: string;
-  /** 按 3:1 混合价算出的月成本（元） */
+  /** 按输入价 × 月用量算的月成本（元）—— 仅作输入侧量级参考 */
   monthly: number | null;
   yearly: number | null;
   index: number | null;
 }
 
 /**
- * 月用量成本估算。
- *
- * 输入月用量（百万 tokens），输出各模型月/年成本排序。
- * 参考站（AI Ping 之类）只有单价对比，没有「我用多少要花多少钱」——
- * 这是对采购决策最实用、也最容易做出差异化的一层。
+ * 输入价口径的粗略月成本（元）。
+ * 这不是综合成本 —— 不含输出与缓存，只给输入侧的量级参考。
+ * 精确估算请用 estimateUsage（可选配比与缓存命中率）。
  */
 export function estimateMonthlyCost(rows: ModelRow[], tokensPerMonthMillion: number): CostEstimate[] {
   if (!Number.isFinite(tokensPerMonthMillion) || tokensPerMonthMillion <= 0) return [];
   return rows
-    .filter((r) => r.blended != null)
+    .filter((r) => r.input != null)
     .map((r) => ({
       id: r.id,
       name: r.name,
       vendor: r.vendor,
-      monthly: round2(r.blended! * tokensPerMonthMillion),
-      yearly: round2(r.blended! * tokensPerMonthMillion * 12),
+      monthly: round2(r.input! * tokensPerMonthMillion),
+      yearly: round2(r.input! * tokensPerMonthMillion * 12),
       index: r.index,
     }))
     .sort((a, b) => (a.monthly ?? Infinity) - (b.monthly ?? Infinity));
 }
 
-/** 单模型成本：给定输入/输出占比，按实际用量而不是固定 3:1 估算 */
+/** 单模型成本：给定输入/输出占比，按实际用量而不是固定配比估算 */
 export function estimateByUsage(
   inputCny: number | null,
   outputCny: number | null,
@@ -353,11 +274,11 @@ export function estimateByUsage(
 }
 
 // ───────────────────────────────────────────
-// 用量成本估算 —— 成本计算器
+// 用量成本估算 —— 成本计算器（综合成本的唯一正确口径）
 // ───────────────────────────────────────────
 
 export interface UsageParams {
-  /** 月总用量（百万 tokens，输入 + 输出合计） */
+  /** 月总用量（百万 tokens），输入 + 输出合计 */
   totalMillion: number;
   /** 输入占总用量的比例，0–1（3:1 负载 = 0.75） */
   inputShare: number;
@@ -384,14 +305,13 @@ export interface UsageEstimate {
 }
 
 /**
- * 按用户自己的用量结构估算月成本。
+ * 按用户自己的用量结构估算月成本 —— 这是站内唯一的综合成本口径。
  *
- * 为什么不能只给混合价 × 月用量：
- * 缓存命中率对成本的影响极大（命中部分通常只有输入价的 1～3 折），
- * 而输入输出配比在不同业务里能差 10 倍 —— 固定 3:1 会误导长文生成这类负载。
+ * 月成本 = 输入用量 ×（1 − 命中率）× 输入价
+ *        ＋ 输入用量 × 命中率 × 缓存读价
+ *        ＋ 输出用量 × 输出价
  *
- * 缓存读价缺失时按输入价计（保守偏高），并在结果里标记出来，
- * 不假装这家渠道没有缓存。
+ * 缓存读价缺失时按输入价计（保守偏高），并标记出来，不假装这家渠道没有缓存。
  */
 export function estimateUsage(rows: ModelRow[], p: UsageParams): UsageEstimate[] {
   const total = Number.isFinite(p.totalMillion) ? p.totalMillion : 0;
@@ -434,5 +354,3 @@ export function estimateUsage(rows: ModelRow[], p: UsageParams): UsageEstimate[]
     .filter((x): x is UsageEstimate => x != null)
     .sort((a, b) => a.monthly - b.monthly);
 }
-
-export { blendedPrice };

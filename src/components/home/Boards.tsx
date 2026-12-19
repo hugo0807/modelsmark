@@ -1,29 +1,24 @@
 /**
- * 三个 Top5 榜 —— 能力指数最高 / 价格最低 / 性价比最优。
+ * 两个 Top5 榜 —— 能力指数最高 / 输入价最低。
  *
- * 两个刻意的设计：
+ * 2026-12-19 起移除「性价比最优」榜：它依赖固定配比混合价，
+ * 不同负载下的性价比排序完全不同，用一个配比下结论会误导。
  *
- * 1. 价格榜必须同时给输入 / 缓存读 / 输出。
- *    只给一个混合价，用户既看不出这个价怎么来的，也没法按自己的负载重算。
- *
- * 2. 用「能力指数」而不是「价差」做第三个榜。
- *    价差榜回答的是「同一模型换哪家渠道省得多」——那是渠道榜的问题；
- *    首页要回答的是「该选哪个模型」，第三个维度该是能力与价格的比值。
+ * 价格榜同时给出输入 / 缓存读 / 输出三列原价 —— 只给一个数字，
+ * 用户既看不出这个价怎么来的，也没法按自己的负载重算。
  */
 
 import Link from 'next/link';
 
-import { fmtInt, fmtPrice, NA } from '../../lib/format';
+import { fmtInt, fmtPrice } from '../../lib/format';
 import type { RankRow } from '../../lib/selectors';
 
 export default function Boards({
   intelligence,
   price,
-  value,
 }: {
   intelligence: RankRow[];
   price: RankRow[];
-  value: RankRow[];
 }) {
   return (
     <div className="boards">
@@ -35,17 +30,11 @@ export default function Boards({
         renderValue={(v) => fmtInt(v)}
       />
       <Board
-        title="价格最低"
+        title="输入价最低"
         unit="¥ / 百万 tokens"
         rows={price}
         renderValue={(v) => fmtPrice(v)}
         extra
-      />
-      <Board
-        title="性价比最优"
-        unit="¥ / 每分指数"
-        rows={value}
-        renderValue={(v) => (v == null ? NA : v.toFixed(3))}
       />
     </div>
   );
@@ -76,15 +65,14 @@ function Board({
           <tr>
             <th className="rank-col" />
             <th>模型</th>
-            {/* 输入 / 缓存读 / 输出 三列只在大屏显示，小屏靠下面的混合价与上面的单位行 */}
+            {/* 输入 / 缓存读 / 输出 三列只在大屏显示，小屏靠下面的价格与上面的单位行 */}
             {extra && (
               <>
-                <th className="right hide-sm">输入</th>
                 <th className="right hide-sm">缓存读</th>
                 <th className="right hide-sm">输出</th>
               </>
             )}
-            <th className="right">{extra ? '混合价' : unit}</th>
+            <th className="right">{extra ? '输入' : unit}</th>
           </tr>
         </thead>
         <tbody>
@@ -98,7 +86,6 @@ function Board({
               </td>
               {extra && (
                 <>
-                  <td className="right num hide-sm">{fmtPrice(r.input ?? null)}</td>
                   <td className="right num hide-sm m-sub">{fmtPrice(r.cacheRead ?? null)}</td>
                   <td className="right num hide-sm">{fmtPrice(r.output ?? null)}</td>
                 </>
@@ -108,6 +95,13 @@ function Board({
               </td>
             </tr>
           ))}
+          {rows.length === 0 ? (
+            <tr>
+              <td colSpan={extra ? 5 : 3} className="flat" style={{ padding: '12px 14px' }}>
+                暂无可比数据
+              </td>
+            </tr>
+          ) : null}
         </tbody>
       </table>
     </div>

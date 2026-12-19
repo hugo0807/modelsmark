@@ -97,10 +97,7 @@ export function loadDataset(): Dataset {
   if (cached) return cached;
 
   const raw = loadRaw();
-  const officialIds = new Set(
-    raw.channels.filter((c) => c.type === 'official').map((c) => c.id)
-  );
-  const prices: NormalizedPrice[] = normalizeAll(raw.priceRecords, raw.usdCny, officialIds);
+  const prices: NormalizedPrice[] = normalizeAll(raw.priceRecords, raw.usdCny);
 
   const aggregates: ModelAggregate[] = aggregateByModel(
     raw.models,
@@ -160,13 +157,6 @@ export function getModelDetail(slug: string) {
       model: model!,
       paygPrices: [],
       packagePrices: [],
-      officialBlendedCny: null,
-      cloudAvgCny: null,
-      cloudCount: 0,
-      lowestBlendedCny: null,
-      highestBlendedCny: null,
-      priceSpread: null,
-      lowestChannelName: null,
       intelligence: ds.intelligence.find((i) => i.modelId === slug) ?? null,
       scores: ds.scores
         .filter((s) => s.modelId === slug)

@@ -169,8 +169,9 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
     }))
     .filter((g) => g.rows.length > 0);
 
-  const withBlend = paygPrices.filter((p) => p.blendedCny != null);
-  const lowest = withBlend.length ? withBlend[0] : null;
+  // 最低输入价渠道：paygPrices 已按输入价升序，这里取标准档第一条
+  const stdPayg = paygPrices.filter((p) => isStandardTier(p));
+  const lowestInput = (stdPayg.length ? stdPayg : paygPrices)[0] ?? null;
 
   // 口径说明：报价的换算方式、二手来源、受限访问、促销与折扣档隔离等，
   // 原本只存在于 data/prices.json 的 note 字段里，站点访客看不到。
@@ -210,59 +211,27 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 
       <div className="metrics">
         <MetricCard
-          label="最低混合价"
-          value={<Num v={detail.lowestBlendedCny} prefix="¥" />}
+          label="最低输入价"
+          value={<Num v={lowestInput?.inputCny} prefix="¥" />}
           note={
-            detail.lowestChannelName ? (
+            lowestInput?.channel ? (
               <>
-                {detail.lowestChannelName} · 实际能拿到的最低价
+                {lowestInput.channel.name} · 该渠道的输入价
               </>
             ) : (
               '暂无可比报价'
             )
           }
           hint={{
-            title: '最低混合价',
+            title: '最低输入价',
             body: (
               <>
-                全渠道里<b>最低</b>的那条报价，按 <b>输入 : 输出 = 3 : 1</b> 加权换算成
-                「元 / 百万 tokens」。相比均价，它回答的是「同样用量在哪家买最省」。
+                全渠道标准档里<b>输入价最低</b>的那条报价（元 / 百万 tokens）。
+                只展示厂商公布的原价，不合成任何单一综合价 —— 输出价与缓存读价见下方报价表。
               </>
             ),
             limit:
-              '已排除批量推理、闲时折扣、长上下文溢价等不可复现的档位；免费模型与限流特惠价不参与计算。',
-          }}
-        />
-        <MetricCard
-          label="官方刊例价"
-          value={<Num v={detail.officialBlendedCny} prefix="¥" />}
-          note="厂商第一方直销价，比价的唯一基准"
-          hint={{
-            title: '官方刊例价',
-            body: (
-              <>
-                模型厂商<b>自己</b>在官网卖的价格（如 OpenAI、Anthropic、智谱的直营渠道）。
-                其他所有渠道相对它的溢价或折扣，才是有意义的比较。
-              </>
-            ),
-            limit:
-              '只有厂商第一方上架的模型才有此值。第三方模型或云厂商独家上架的版本没有官方价，这一栏留空属于正常情况。',
-          }}
-        />
-        <MetricCard
-          label="云厂商均价"
-          value={<Num v={detail.cloudAvgCny} prefix="¥" />}
-          note={`${detail.cloudCount} 家云厂商均值 · 3:1 混合价`}
-          hint={{
-            title: '云厂商均价',
-            body: (
-              <>
-                各大云平台代售该模型的价格<b>算术平均</b>（阿里百炼、火山方舟、腾讯混元等）。
-                反映的是「正规渠道」买这款模型的普遍价位。
-              </>
-            ),
-            limit:
-              '同一模型不同云厂商的价差可能超过 10 倍，平均值会掩盖这种差异 —— 想省钱应直接看「最低混合价」。',
+              '已排除批量推理、闲时折扣、长上下文溢价等不可复现的档位；免费模型与限流特惠价不参与比较。综合总成本请用成本估算页按自己的配比计算。',
           }}
         />
         <MetricCard
@@ -310,8 +279,6 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
               <th className="right">输入</th>
               <th className="right">缓存读</th>
               <th className="right">输出</th>
-              <th className="right">3:1 混合价</th>
-              <th className="right">对比官方</th>
               <th>来源</th>
             </tr>
           </thead>
@@ -323,29 +290,27 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
              */}
             {paygPrices.length === 0 ? (
               <tr>
-                <td colSpan={7} className="flat" style={{ padding: '18px 14px' }}>
+                <td colSpan={5} className="flat" style={{ padding: '18px 14px' }}>
                   暂无可比报价 —— 本站已收录该模型的能力数据，但未从任何渠道
                   采到按量计费的公开定价。
                 </td>
               </tr>
             ) : null}
             {groups.map((g) => {
-              // 本组最低只取标准档：批量/低优/闲时等折扣档不参与，避免误导性低价
+              // 本组最低输入价只取标准档：批量/低优/闲时等折扣档不参与，避免误导性低价
               const stdRows = g.rows.filter((r) => isStandardTier(r));
-              const lowRow = (stdRows.length ? stdRows : g.rows)
-                .slice()
-                .sort((a, b) => (a.blendedCny ?? Infinity) - (b.blendedCny ?? Infinity))[0];
+              const lowRow = (stdRows.length ? stdRows : g.rows)[0];
               return (
                 <Fragment key={g.type}>
                   <tr className="chan-band">
-                    <td colSpan={7}>
+                    <td colSpan={5}>
                       <span className={`badge ${BADGE[g.type]}`}>{CHANNEL_TYPE_LABEL[g.type]}</span>
                       <span style={{ fontWeight: 400, color: 'var(--text-tertiary)' }}>
                         {CHANNEL_TYPE_DESC[g.type]}
                       </span>
                       <span style={{ float: 'right', fontWeight: 400, color: 'var(--text-tertiary)' }}>
-                        {g.rows.length} 家 · 标准档最低 {lowRow.channel?.name} ¥
-                        {lowRow.blendedCny?.toFixed(2)}/M
+                        {g.rows.length} 家 · 标准档最低输入价 {lowRow?.channel?.name ?? '—'} ¥
+                        {lowRow?.inputCny?.toFixed(2) ?? '—'}/M
                       </span>
                     </td>
                   </tr>
@@ -367,22 +332,6 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
                       </td>
                       <td className="right num">
                         <Num v={p.outputCny} />
-                      </td>
-                      <td className="right num" style={{ fontWeight: 600 }}>
-                        <Num v={p.blendedCny} prefix="¥" />
-                      </td>
-                      <td className="right num">
-                        {p.premiumRate === null ? (
-                          <span className="flat">—</span>
-                        ) : p.premiumRate === 0 ? (
-                          <span className="flat">基准</span>
-                        ) : p.premiumRate < 0 ? (
-                          <span className="down num">
-                            {Math.abs(Math.round(p.premiumRate * 100))}%
-                          </span>
-                        ) : (
-                          <span className="up num">+{Math.round(p.premiumRate * 100)}%</span>
-                        )}
                       </td>
                       <td>
                         <a

@@ -28,7 +28,7 @@ export interface ColumnDef {
   sortable?: boolean;
   /** 小屏隐藏（移动端取舍，详情页仍完整） */
   hideSm?: boolean;
-  /** 该列的强调样式（如混合价加粗） */
+  /** 该列的强调样式（如主指标加粗） */
   strong?: boolean;
 }
 

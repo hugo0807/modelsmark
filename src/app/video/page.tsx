@@ -44,7 +44,7 @@ export default function VideoPage() {
         <div style={{ fontWeight: 600, marginBottom: 8 }}>为什么要单独看</div>
         <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.7, margin: 0 }}>
           视频生成模型按「每秒生成时长」收费，不是按 token。它们无法折算成
-          「¥ / 百万 tokens」，因此不进入首页的价格对比、性价比矩阵与成本估算器——
+          「¥ / 百万 tokens」，因此不进入首页的价格对比与成本估算器——
           否则会把「元/秒」当成「元/百万 token」，产生数量级错误。本页保留原始计费单位，
           每条价格都附来源与原文证据。AA 视频竞技场榜单与文本智能指数是两套评测，不可横比。
         </p>
@@ -180,7 +180,7 @@ export default function VideoPage() {
         <p>
           <strong>不收录说明</strong>
           ：本站主库只收录按 token 计费的文本/多模态大模型。视频生成模型因计费单位不同，
-          单列本页，不参与首页任何价格排名与能力矩阵。若厂商后续推出按 token 计价的视频 API，
+          单列本页，不参与首页任何价格排名与能力榜。若厂商后续推出按 token 计价的视频 API，
           将并入主库口径。
         </p>
         <p>
