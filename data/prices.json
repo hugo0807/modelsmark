@@ -14138,5 +14138,69 @@
       "quote": "Other Gemini Helium prices on Google AI Studio Priority input$2.70 per 1M tokens Priority output$13.50 per 1M tokens Flex input$0.75 per 1M tokens Flex output$3.75 per 1M tokens",
       "pageUpdatedAt": "2026-12-18"
     }
+  },
+  {
+    "billingMode": "payg",
+    "tier": {
+      "kind": "none"
+    },
+    "tierLabel": null,
+    "promotional": false,
+    "promoNote": null,
+    "packageQuota": null,
+    "packageQuotaUnit": "mixed",
+    "packagePeriod": null,
+    "packagePrice": null,
+    "packageTierName": null,
+    "packageMerged": null,
+    "packageManualActivation": null,
+    "packageCalls": null,
+    "packageIncludes": null,
+    "modelId": "gemini-decision-2",
+    "vendorModelId": "gemini-decision-2",
+    "channelId": "google-ai-studio",
+    "currency": "USD",
+    "input": 0.1,
+    "cacheRead": null,
+    "output": null,
+    "note": "官方一手定价（Google DeepMind 博客 2026-12-15）：$0.10/1M 输入 token、$0 输出 token，Google AI Studio 有免费原型层。这是决策模型（Decisions API），对共享输入一次前预填充即返回每个选项的概率分数，输出 token 数恒为 0（Google Cloud 官方文档：输入上限 262,144、输出上限 0、结算仅基于输入 token）；故 output 记 null 而非 0 —— 站内混合价公式要求输入输出双侧都有价，若把 0 当输出价会算出 $0.075/M（≈¥0.50）的虚低价、错误抢占首页「价格最低」榜，这与 compute.ts「缺失一侧当 0 属严重误导」的约定一致。缓存读价官方未单列，记 null。AA 决策指数 79（与站内 Intelligence Index 不同基准，见 intelligence.note）。企业版为公开预览，个人版 Google AI Studio 已可用。",
+    "evidence": {
+      "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "fetchedAt": "2026-12-19T03:52:14.161Z",
+      "quote": "Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping.",
+      "pageUpdatedAt": "2026-12-15"
+    }
+  },
+  {
+    "billingMode": "payg",
+    "tier": {
+      "kind": "none"
+    },
+    "tierLabel": null,
+    "promotional": false,
+    "promoNote": null,
+    "packageQuota": null,
+    "packageQuotaUnit": "mixed",
+    "packagePeriod": null,
+    "packagePrice": null,
+    "packageTierName": null,
+    "packageMerged": null,
+    "packageManualActivation": null,
+    "packageCalls": null,
+    "packageIncludes": null,
+    "modelId": "gemini-titanium",
+    "vendorModelId": "gemini-titanium",
+    "channelId": "google-ai-studio",
+    "currency": "USD",
+    "input": 6,
+    "cacheRead": null,
+    "output": 30,
+    "note": "官方一手定价（Google DeepMind 博客 2026-12-16）：$6/1M 输入 token、$30/1M 输出 token。前沿网络安全专用模型，通过限制级 Fairwind Beacon 层级向获批的合作伙伴与关键基础设施客户开放，企业版 API 随发布逐步放开；非通用公开发售模型，采购需通过 Google Cloud 审核。官方页未列缓存读价与上下文窗口，分别记 null。刊例价为标准档，无 Batch/Priority/限时档。SEC-bench Pro 92.2%、SRE-Bench 99.2% 等为厂商自测/合作方测试，见 intelligence.note，不进 AA 基准柱图。",
+    "evidence": {
+      "sourceUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "fetchedAt": "2026-12-19T03:52:14.161Z",
+      "quote": "Titanium is priced at $6 per million input tokens and $30 per million output tokens.",
+      "pageUpdatedAt": "2026-12-16"
+    }
   }
 ]

@@ -368,5 +368,25 @@
     "toCny": 53.65,
     "delta": 1,
     "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gemini-decision-2",
+    "channelId": "google-ai-studio",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": null,
+    "delta": null,
+    "tierLabel": null
+  },
+  {
+    "kind": "added",
+    "modelId": "gemini-titanium",
+    "channelId": "google-ai-studio",
+    "billingMode": "payg",
+    "fromCny": null,
+    "toCny": 80.47,
+    "delta": null,
+    "tierLabel": null
   }
 ]

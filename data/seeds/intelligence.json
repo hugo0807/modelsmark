@@ -483,5 +483,27 @@
     "measuredAt": "2026-12-19",
     "aaName": "Gemini Helium (xhigh)",
     "note": "AA 官方文章逐字：Helium (xhigh) 在 Intelligence Index v5.1 得 55 分，比 Hydrogen (xhigh, 50) 高 5 分、比 GPT-6.2 Sol (max, 54) 高 1 分、与 Claude Opus 5.5 (max, 55) 持平，单任务成本 $3.80 约为 Opus $11.99 的 32%；默认 high 档 50 分、$2.28（Hydrogen xhigh 为 $3.61）。【口径警示】v5.1 与站内主榜 AA v5（11-13）、AA v5.0.2（12-11）是不同评测版本，分数不可跨版本直接横比，故 rank 留 null（详情页会显示「未列入全球排名」）。吞吐 251 tokens/s 仅见于二手媒体对 AA 跟进数据的转引、非本次官方文章逐字，outputTokensPerSec 留 null。"
+  },
+  {
+    "modelId": "gemini-decision-2",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis Decision Index v2.1（决策指数，非 Intelligence Index）",
+    "measuredAt": "2026-12-15",
+    "aaName": "Gemini Decision 2",
+    "note": "【口径警示】Google 官方称其在 Artificial Analysis Decision Index 得 79 分、并列第一，但这是「决策指数」（衡量批量判断/评分任务），与站内 Intelligence Index（通用智能指数）是完全不同的基准，不能填入 index 字段横比，故 index 留 null。官方原文：「Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79.」。端到端 API 延迟 120–170 ms。"
+  },
+  {
+    "modelId": "gemini-titanium",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": null,
+    "measuredAt": null,
+    "aaName": null,
+    "note": "Artificial Analysis 未发布 Titanium 的 Intelligence Index，index 留 null。【厂商自测，未经第三方复现，不与 AA 口径横比】Google 12-16 发布表：SEC-bench Pro 漏洞发现 pass@1 92.2%、SRE-Bench 逆向工程成功率 99.2%、WebExploitBench v1.2 较 Gemini 4 Neon 高 14.6 个百分点、Gray Swan 间接提示注入基准 2.0 攻击成功率 0.3%（ASR@15，越低越好）、Chrome 测试已验证漏洞为同级模型 5 倍（含 140 个未知漏洞）。【合作方测试】Wiz Red Agent 15 分钟发现一处此前未发现的绕过漏洞；Mandiant 模拟演习 2 小时内完成九主机网络全部已知提权路径。上述分数一律不写入 scores.json、不进四项基准柱图。"
   }
 ]

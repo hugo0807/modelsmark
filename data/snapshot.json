@@ -22,10 +22,10 @@
     "google-ai-studio": {
       "channelId": "google-ai-studio",
       "status": "ok",
-      "dataAsOf": "2026-12-19T03:32:17.046Z",
-      "records": 9,
+      "dataAsOf": "2026-12-19T03:52:14.161Z",
+      "records": 11,
       "error": null,
-      "changes": 3
+      "changes": 2
     },
     "xai": {
       "channelId": "xai",
@@ -157,11 +157,11 @@
     }
   },
   "counts": {
-    "models": 96,
+    "models": 98,
     "channels": 21,
-    "paygPrices": 299,
+    "paygPrices": 301,
     "packagePrices": 136,
     "scores": 147
   },
-  "builtAt": "2026-12-19T03:32:17.046Z"
+  "builtAt": "2026-12-19T03:52:14.161Z"
 }

@@ -1342,5 +1342,33 @@
     "activeParams": null,
     "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing",
     "docsUrl": "https://aistudio.google.com/docs/models/gemini-helium"
+  },
+  {
+    "id": "gemini-decision-2",
+    "name": "Gemini Decision 2",
+    "vendor": "Google",
+    "origin": "overseas",
+    "openWeights": false,
+    "contextWindow": 262144,
+    "maxOutput": 0,
+    "releasedAt": "2026-12-15",
+    "params": null,
+    "activeParams": null,
+    "pricingUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+    "docsUrl": "https://docs.cloud.google.cn/gemini/platform/models/gemini/decision"
+  },
+  {
+    "id": "gemini-titanium",
+    "name": "Gemini Titanium",
+    "vendor": "Google",
+    "origin": "overseas",
+    "openWeights": false,
+    "contextWindow": null,
+    "maxOutput": null,
+    "releasedAt": "2026-12-16",
+    "params": null,
+    "activeParams": null,
+    "pricingUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "docsUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
   }
 ]
