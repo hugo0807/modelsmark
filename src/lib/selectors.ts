@@ -22,6 +22,8 @@ export interface ModelRow {
   name: string;
   vendor: string;
   origin: 'domestic' | 'overseas';
+  /** 官方公布时间（ISO 日期），未知为 null */
+  releasedAt: string | null;
   /** 该模型最低输入价渠道的三项原价（标准档） */
   input: number | null;
   cacheRead: number | null;
@@ -49,6 +51,7 @@ export function buildModelRows(ds: Dataset): ModelRow[] {
       name: a.model.name,
       vendor: a.model.vendor,
       origin: a.model.origin,
+      releasedAt: a.model.releasedAt ?? null,
       input: lowest?.inputCny ?? null,
       cacheRead: lowest?.cacheReadCny ?? null,
       output: lowest?.outputCny ?? null,
@@ -81,6 +84,7 @@ export function toTableRows(rows: ModelRow[]): TableRow[] {
     name: r.name,
     vendor: r.vendor,
     tags: r.tags,
+    releasedAt: r.releasedAt,
     input: r.input,
     cacheRead: r.cacheRead,
     output: r.output,

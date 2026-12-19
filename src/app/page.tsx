@@ -28,6 +28,7 @@ import {
 
 const COLUMNS: ColumnDef[] = [
   { key: 'name', label: '模型', sortable: true },
+  { key: 'releasedAt', label: '发布', sortable: true, hideSm: true },
   { key: 'input', label: '输入', type: 'price', align: 'right', sortable: true },
   {
     key: 'cacheRead',
@@ -54,10 +55,18 @@ export default function HomePage() {
   const rows = buildModelRows(ds);
 
   /*
-   * 默认排序：有能力指数的排前面，其次按输入价升序。
-   * 输入价是厂商公布的原始单价，不是派生指标；价格高低仍需结合输出与缓存读判断。
+   * 默认排序：按官方公布时间从新到旧。
+   * 未收录发布时间的模型排在已收录的之后（不猜日期、不编造），组内沿用
+   * 「有能力指数的在前，其次按输入价升序」，保证同一时段内仍有可读顺序。
    */
   const ordered: ModelRow[] = [...rows].sort((a, b) => {
+    const ad = a.releasedAt ?? '';
+    const bd = b.releasedAt ?? '';
+    if (ad !== bd) {
+      if (!ad) return 1;
+      if (!bd) return -1;
+      return bd.localeCompare(ad);
+    }
     const ai = a.index != null ? 0 : 1;
     const bi = b.index != null ? 0 : 1;
     if (ai !== bi) return ai - bi;
@@ -96,7 +105,7 @@ export default function HomePage() {
       <div className="section-title">
         全部模型{' '}
         <span className="sub">
-          价格取该模型最低输入价渠道的三项原价 · 可搜索、筛选、排序
+          默认按发布时间从新到旧 · 价格取该模型最低输入价渠道的三项原价 · 可搜索、筛选、排序
         </span>
       </div>
       <DataTable
