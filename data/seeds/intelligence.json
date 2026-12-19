@@ -462,5 +462,26 @@
     "measuredAt": null,
     "aaName": null,
     "note": "Artificial Analysis 暂未收录 M4 综合智能指数。官方技术报告称 30 项基准中 27 项开源权重第一，但无一项全场第一；不能据此推算 AA 指数，故留空。"
+  },
+  {
+    "modelId": "deepseek-v4-1-flash-1214",
+    "index": null,
+    "rank": null,
+    "costPerTaskUsd": null,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis（未覆盖 DeepSeek-V4.1-Flash-1214）",
+    "measuredAt": "2026-12-19",
+    "note": "截至 2026-12-19，Artificial Analysis 未发布 DeepSeek-V4.1-Flash-1214 的独立 Intelligence Index / 成本 / 吞吐数据，按「评测机构未覆盖则留 null、不用推测值占位」原则，index / rank / costPerTaskUsd / outputTokensPerSec 全部留 null。厂商自测跑分（IT之家 2026-12-14 逐字转录 DeepSeek 发布稿，非第三方评测）：Terminal Bench 4.1 = 61.1、Terminal Bench Science 0.1 = 46.5、SWE-sweep = 13.1、OSWorld V2.1 = 83.3、THU-ResearchMath = 65.7。这些是**厂商自测**，与 Artificial Analysis 口径不同，不写入 seeds/scores.json、不进四项基准柱图。特别地，Terminal-Bench 4.1 与站内已有的 4.0 是不同基准版本，不混写为同一条。"
+  },
+  {
+    "modelId": "gemini-helium",
+    "index": 55,
+    "rank": null,
+    "costPerTaskUsd": 3.8,
+    "outputTokensPerSec": null,
+    "source": "Artificial Analysis Intelligence Index v5.1（第三方评测，官方文章 2026-12-18）",
+    "measuredAt": "2026-12-19",
+    "aaName": "Gemini Helium (xhigh)",
+    "note": "AA 官方文章逐字：Helium (xhigh) 在 Intelligence Index v5.1 得 55 分，比 Hydrogen (xhigh, 50) 高 5 分、比 GPT-6.2 Sol (max, 54) 高 1 分、与 Claude Opus 5.5 (max, 55) 持平，单任务成本 $3.80 约为 Opus $11.99 的 32%；默认 high 档 50 分、$2.28（Hydrogen xhigh 为 $3.61）。【口径警示】v5.1 与站内主榜 AA v5（11-13）、AA v5.0.2（12-11）是不同评测版本，分数不可跨版本直接横比，故 rank 留 null（详情页会显示「未列入全球排名」）。吞吐 251 tokens/s 仅见于二手媒体对 AA 跟进数据的转引、非本次官方文章逐字，outputTokensPerSec 留 null。"
   }
 ]

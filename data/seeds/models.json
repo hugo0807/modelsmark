@@ -1314,5 +1314,33 @@
     "activeParams": "66B",
     "pricingUrl": "https://platform.minimaxi.com/document/price",
     "docsUrl": "https://www.minimax.cn/blog/m4"
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214",
+    "name": "DeepSeek V4.1-Flash-1214",
+    "vendor": "DeepSeek",
+    "origin": "domestic",
+    "openWeights": false,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "releasedAt": "2026-12-14",
+    "params": null,
+    "activeParams": null,
+    "pricingUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+    "docsUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
+  },
+  {
+    "id": "gemini-helium",
+    "name": "Gemini Helium",
+    "vendor": "Google",
+    "origin": "overseas",
+    "openWeights": false,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "releasedAt": "2026-12-18",
+    "params": null,
+    "activeParams": null,
+    "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+    "docsUrl": "https://aistudio.google.com/docs/models/gemini-helium"
   }
 ]

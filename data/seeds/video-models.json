@@ -185,5 +185,26 @@
     "superior": "HappyWan 优速版：能力对齐标准版、任务完成更快；输出价高 50%，但视频输入价仅为输出的 60%",
     "docsUrl": "https://docs.bailian.console.aliyun.com/zh/model-studio/happywan-prime",
     "note": "输出与输入分别计价：输出 ¥0.45/0.9/1.8 每秒，视频输入 ¥0.27/0.54/1.08 每秒（480P/720P/1080P）。本表 pricePerSecond 取输出价，输入价见明细说明。均按视频秒数计费，失败不计费。"
+  },
+  {
+    "id": "seedance-2-6",
+    "name": "Seedance 2.6",
+    "vendor": "字节跳动 · Seed / 火山方舟",
+    "origin": "domestic",
+    "kind": "video-generation",
+    "releasedAt": "2026-12-18",
+    "params": null,
+    "activeParams": null,
+    "openWeights": false,
+    "maxDurationSec": 30,
+    "resolutions": [
+      "720P",
+      "1080P",
+      "4K"
+    ],
+    "nativeAudio": true,
+    "superior": "4–30 秒、最高 4K、24fps；支持文字/图片/视频/音频全模态参考，可生成、编辑与延长视频；12-18 正式上线，API 价格与 2.5 系列保持一致，取消 480P。",
+    "docsUrl": "https://console.volcengine.com/ark/region:cn-beijing/docs/82379/1330310?lang=zh",
+    "note": "视频生成模型，按秒计费，不参与 token 比价。火山引擎官方模型 ID doubao-seedance-2-6-261215；官方页逐字给出时长 4–30 秒、分辨率 720P/1080P/4K、帧率 24 fps，底层按 token 计价（720P 70 元/M token、1080P 77、4K 31，与 Seedance 2.0/2.5 底层单价一致）。本页 pricePerSecond 取腾讯新闻/鞭牛士（二手来源，转录火山引擎官网）逐字公布的每秒价 1.5/3.7/6 元，与站内 Seedance 2.5 的「5 秒 16:9 样片折合价」口径不同，不可直接横比。2.6 系列取消 480P；Flash 版本未单列（本条只记标准版）。发布节奏：12-16 FORCE 大会预告，12-18 API 正式上线，releasedAt 取正式上线日。"
   }
 ]

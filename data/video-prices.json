@@ -418,5 +418,50 @@
       "fetchedAt": "2026-12-12T09:41:01.708Z",
       "quote": "视频生成（输出分辨率480P）0.45 每秒；视频生成（输出分辨率720P）0.9 每秒；视频生成（输出分辨率1080P）1.8 每秒。视频输入（输出分辨率480P）0.27 每秒；视频输入（输出分辨率720P）0.54 每秒；视频输入（输出分辨率1080P）1.08 每秒。"
     }
+  },
+  {
+    "modelId": "seedance-2-6",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（每秒价·二手转录）",
+    "currency": "CNY",
+    "resolution": "720P",
+    "pricePerSecond": 1.5,
+    "tierLabel": "标准",
+    "note": "二手来源：腾讯新闻/鞭牛士（转 AI普瑞斯）2026-12-18 转录火山引擎官网价目表，原始出处 https://console.volcengine.com/ark/region:cn-beijing/docs/82379/1330310 ，该官方页只列底层 token 单价（720P 70 元/M token），每秒价为媒体转录口径。Seedance 2.6 取消 480P，故无 480P 档。",
+    "evidence": {
+      "sourceUrl": "https://news.qq.com/rain/a/20261218A0HKY200",
+      "fetchedAt": "2026-12-19T03:28:37.687Z",
+      "quote": "12月18日消息，今日晚间Seedance 2.6模型正式上线。火山引擎网站显示，API价格与2.5系列保持一致。值得注意的是，Seedance 2.6系列取消了480P。Seedance 2.6的720P每秒1.5元，1080P每秒3.7元，4K每秒6元。Seedance 2.6 Flash 720P每秒0.6元，1080P每秒1.2元"
+    }
+  },
+  {
+    "modelId": "seedance-2-6",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（每秒价·二手转录）",
+    "currency": "CNY",
+    "resolution": "1080P",
+    "pricePerSecond": 3.7,
+    "tierLabel": "标准",
+    "note": "二手来源：同上，腾讯新闻逐字给出 Seedance 2.6 1080P 每秒 3.7 元；原始出处为火山引擎官方模型列表页（底层 1080P 77 元/M token）。",
+    "evidence": {
+      "sourceUrl": "https://news.qq.com/rain/a/20261218A0HKY200",
+      "fetchedAt": "2026-12-19T03:28:37.687Z",
+      "quote": "12月18日消息，今日晚间Seedance 2.6模型正式上线。火山引擎网站显示，API价格与2.5系列保持一致。值得注意的是，Seedance 2.6系列取消了480P。Seedance 2.6的720P每秒1.5元，1080P每秒3.7元，4K每秒6元。Seedance 2.6 Flash 720P每秒0.6元，1080P每秒1.2元"
+    }
+  },
+  {
+    "modelId": "seedance-2-6",
+    "channelId": "volcengine",
+    "channelName": "火山方舟官方（每秒价·二手转录）",
+    "currency": "CNY",
+    "resolution": "4K",
+    "pricePerSecond": 6,
+    "tierLabel": "标准",
+    "note": "二手来源：同上，腾讯新闻逐字给出 Seedance 2.6 4K 每秒 6 元；原始出处为火山引擎官方模型列表页（底层 4K 31 元/M token）。",
+    "evidence": {
+      "sourceUrl": "https://news.qq.com/rain/a/20261218A0HKY200",
+      "fetchedAt": "2026-12-19T03:28:37.687Z",
+      "quote": "12月18日消息，今日晚间Seedance 2.6模型正式上线。火山引擎网站显示，API价格与2.5系列保持一致。值得注意的是，Seedance 2.6系列取消了480P。Seedance 2.6的720P每秒1.5元，1080P每秒3.7元，4K每秒6元。Seedance 2.6 Flash 720P每秒0.6元，1080P每秒1.2元"
+    }
   }
 ]

@@ -430,5 +430,29 @@
     "scale": "百分比",
     "vendorOwned": false,
     "url": "https://arcprize.org"
+  },
+  {
+    "id": "aa-briefcase",
+    "name": "AA-Briefcase（智能体知识工作 Elo）",
+    "category": "agent",
+    "summary": "Artificial Analysis 自建的智能体知识工作评测，交付 PDF 报告 / 演示文稿等真实产出，按 Elo 计分。",
+    "explanation": "AA  proprietary agentic knowledge work evaluation。Helium (xhigh) 1753 Elo，领先 Hydrogen (xhigh, 1563) 190 分；其中 Presentation Elo 1884，领先 GPT-6.3 Astra (max, 1802) 82 分。注意 Presentation Elo 是子项，不与总榜 Elo 混用。与站内 GDPVal-AA v2.1 同为 Elo 但不是同一套题目。",
+    "useCase": "评估「模型自己做完一份可交付文档 / 汇报材料」的智能体场景",
+    "scoring": "Elo 分（越高越好）",
+    "scale": "Elo",
+    "vendorOwned": false,
+    "url": "https://artificialanalysis.ai"
+  },
+  {
+    "id": "aa-omniscience-accuracy",
+    "name": "AA-Omniscience 准确率",
+    "category": "knowledge",
+    "summary": "知识可靠性测试中答对的比例，与「幻觉率」互补的正向指标。",
+    "explanation": "AA-Omniscience 的正向侧指标。Helium (xhigh) 56%，较 Hydrogen (xhigh, 50%) 提高 6 个百分点，代价是幻觉率从 8% 升到 18%。与站内 aa-omniscience-hallucination（反向指标，越低越好）方向相反，不可相加或互换。",
+    "useCase": "RAG 校验、事实核查类场景看「不瞎编」与「答得对」的取舍",
+    "scoring": "准确率（%，越高越好）",
+    "scale": "百分比",
+    "vendorOwned": false,
+    "url": "https://artificialanalysis.ai"
   }
 ]

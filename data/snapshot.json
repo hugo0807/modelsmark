@@ -1,7 +1,7 @@
 {
-  "id": "2026-W50",
-  "date": "2026-12-12",
-  "usdCny": 6.7088,
+  "id": "2026-W51",
+  "date": "2026-12-19",
+  "usdCny": 6.706,
   "channelStatus": {
     "openai": {
       "channelId": "openai",
@@ -22,10 +22,10 @@
     "google-ai-studio": {
       "channelId": "google-ai-studio",
       "status": "ok",
-      "dataAsOf": "2026-11-21T03:24:19.264Z",
-      "records": 6,
+      "dataAsOf": "2026-12-19T03:32:17.046Z",
+      "records": 9,
       "error": null,
-      "changes": 1
+      "changes": 3
     },
     "xai": {
       "channelId": "xai",
@@ -38,10 +38,10 @@
     "deepseek": {
       "channelId": "deepseek",
       "status": "ok",
-      "dataAsOf": "2026-10-25T23:51:26.171Z",
-      "records": 4,
+      "dataAsOf": "2026-12-19T03:28:37.687Z",
+      "records": 6,
       "error": null,
-      "changes": 4
+      "changes": 2
     },
     "bigmodel": {
       "channelId": "bigmodel",
@@ -102,10 +102,10 @@
     "baidu-qianfan": {
       "channelId": "baidu-qianfan",
       "status": "ok",
-      "dataAsOf": "2026-11-14T05:04:13.545Z",
-      "records": 37,
+      "dataAsOf": "2026-12-19T03:28:37.687Z",
+      "records": 39,
       "error": null,
-      "changes": 0
+      "changes": 2
     },
     "mobile-cloud": {
       "channelId": "mobile-cloud",
@@ -157,11 +157,11 @@
     }
   },
   "counts": {
-    "models": 94,
-    "channels": 19,
-    "paygPrices": 292,
+    "models": 96,
+    "channels": 21,
+    "paygPrices": 299,
     "packagePrices": 136,
-    "scores": 142
+    "scores": 147
   },
-  "builtAt": "2026-11-30T02:24:44.120Z"
+  "builtAt": "2026-12-19T03:32:17.046Z"
 }

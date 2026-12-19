@@ -1560,5 +1560,60 @@
     "source": "厂商自测（未经第三方复现） · MiniMax M4 技术报告 12-03（开放权重第一，非全场第一）",
     "sourceUrl": "https://www.minimax.cn/blog/m4",
     "measuredAt": "2026-12-03"
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "terminal-bench-4-1",
+    "value": 62,
+    "effort": "xhigh",
+    "includesFallback": null,
+    "includesCyberguards": null,
+    "source": "Artificial Analysis 独立评测（官方文章 2026-12-18，Intelligence Index v5.1 口径）；Terminal-Bench 4.1 62% vs Hydrogen (xhigh) 55%，AA 独立口径；Google 官方发布表的「Cheating adjusted 60.0%」是厂商自测另一口径，不混写",
+    "sourceUrl": "https://artificialanalysis.ai/articles/gemini-helium",
+    "measuredAt": "2026-12-18"
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "terminal-bench-science",
+    "value": 59,
+    "effort": "xhigh",
+    "includesFallback": null,
+    "includesCyberguards": null,
+    "source": "Artificial Analysis 独立评测（官方文章 2026-12-18，Intelligence Index v5.1 口径）；Terminal-Bench-Science 59% vs Hydrogen (xhigh) 50%；Google 官方表「Native harness 61.0%」为厂商自测口径，不混写",
+    "sourceUrl": "https://artificialanalysis.ai/articles/gemini-helium",
+    "measuredAt": "2026-12-18"
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "aa-briefcase",
+    "value": 1753,
+    "effort": "xhigh",
+    "includesFallback": null,
+    "includesCyberguards": null,
+    "source": "Artificial Analysis 独立评测（官方文章 2026-12-18，Intelligence Index v5.1 口径）；AA-Briefcase 总榜 Elo 1753（领先 Hydrogen 1563 共 190 分），Presentation Elo 1884 是子项不并入",
+    "sourceUrl": "https://artificialanalysis.ai/articles/gemini-helium",
+    "measuredAt": "2026-12-18"
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "aa-omniscience-accuracy",
+    "value": 56,
+    "effort": "xhigh",
+    "includesFallback": null,
+    "includesCyberguards": null,
+    "source": "Artificial Analysis 独立评测（官方文章 2026-12-18，Intelligence Index v5.1 口径）；AA-Omniscience 准确率 56% vs Hydrogen 50%（+6pp），代价是幻觉率升至 18%",
+    "sourceUrl": "https://artificialanalysis.ai/articles/gemini-helium",
+    "measuredAt": "2026-12-18"
+  },
+  {
+    "modelId": "gemini-helium",
+    "benchmarkId": "aa-omniscience-hallucination",
+    "value": 18,
+    "effort": "xhigh",
+    "includesFallback": null,
+    "includesCyberguards": null,
+    "source": "Artificial Analysis 独立评测（官方文章 2026-12-18，Intelligence Index v5.1 口径）；反向指标（越低越好）：Helium xhigh 18%，Hydrogen 8%；low 档 30%、minimal 档 59%。柱图按数值画宽度，故不进四项柱图",
+    "sourceUrl": "https://artificialanalysis.ai/articles/gemini-helium",
+    "measuredAt": "2026-12-18"
   }
 ]
