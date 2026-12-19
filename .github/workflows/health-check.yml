@@ -121,10 +121,10 @@ jobs:
             echo ""
             echo "=== 首页关键内容校验 ==="
             curl -sL --max-time 30 "${BASE}/" -o /tmp/home.html || true
-            # 关键词与改版后首页的区块 / 列名对应：
-            # 可信度条（在售渠道）· 结论三卡（先看结论）· 矩阵（性价比矩阵）
-            # · 三个 Top5 榜（能力指数）· 全量表（3:1 混合价）
-            for kw in "ModelsMark" "先看结论" "性价比矩阵" "能力指数" "3:1 混合价" "在售渠道"; do
+            # 关键词与首页区块 / 列名对应（2026-12-19 移除混合价后）：
+            # 可信度条（在售渠道）· 结论卡（先看结论 / 输入价最低）
+            # · 两个 Top5 榜（能力指数 / 输入价最低）· 全量表（缓存读）
+            for kw in "ModelsMark" "先看结论" "输入价最低" "能力指数" "缓存读" "在售渠道"; do
               CNT=$(grep -o "${kw}" /tmp/home.html 2>/dev/null | wc -l)
               echo "  ${kw}: ${CNT} 次"
               if [ "${CNT}" -eq 0 ]; then
@@ -138,7 +138,7 @@ jobs:
             # 改版后主表默认折叠（首屏只渲染 12 行，其余由客户端展开），
             # 因此不能再靠数 <tr> 判断数据是否被覆盖 —— 改用两个更准的信号：
             #   1) 可信度条里的模型总数必须与模型表完全一致
-            #   2) 首页出现的模型链接数（结论卡 + 三榜 + 主表）不得低于下限
+            #   2) 首页出现的模型链接数（结论卡 + 两榜 + 主表）不得低于下限
             EXPECTED=$(node -e "
               const list = require('./data/seeds/models.json');
               console.log(list.length);
@@ -206,7 +206,8 @@ jobs:
             # 这两个页都是改版后新增的，一旦路由或数据链路断了会静默变 404 壳，
             # 光看 HTTP 200 看不出来，必须落到关键词上。
             curl -sL --max-time 30 "${BASE}/channels/" -o /tmp/channels.html || true
-            for kw in "覆盖最广" "平均溢价" "怎么读溢价"; do
+            # 渠道页 2026-12-19 起移除均价 / 溢价，只保留覆盖指标
+            for kw in "覆盖最广" "覆盖模型" "怎么读覆盖"; do
               CNT=$(grep -o "${kw}" /tmp/channels.html 2>/dev/null | wc -l)
               echo "  channels ${kw}: ${CNT} 次"
               if [ "${CNT}" -eq 0 ]; then
